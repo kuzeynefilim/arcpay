@@ -44,6 +44,12 @@ li{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .info div{border-top:2px solid var(--blue);padding-top:12px}.info p,footer{color:var(--soft)}
 h3{margin:0;font-family:"Space Grotesk",sans-serif}
 footer{text-align:center;font-size:.875rem;margin-top:32px}
+header,main{max-width:1080px}
+#hero{max-width:none}
+.stats{margin-top:16px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.stats p{margin:4px 0 0}
+.band{margin-top:40px}.band h2{margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--soft);margin:8px 0 0}
+@media(min-width:800px){#hero:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;gap:12px 40px;text-align:left;align-items:center;padding:48px}#hero h1{grid-column:1}#hero>p{grid-column:1;margin:0}#hero>button{grid-column:1}#hero ul{grid-column:2;grid-row:1/span 4}}
 </style>
 </head>
 <body>
@@ -76,10 +82,28 @@ footer{text-align:center;font-size:.875rem;margin-top:32px}
     <button id="copy">Copy address</button> <button id="link">Copy payment link</button>
   </section>
 </div>
+<section class="info stats" id="infra">
+<div><h3>Arc Testnet</h3><p>Network, chain ID 5042002</p></div>
+<div><h3>Circle USDC</h3><p>Digital dollar used for payments</p></div>
+<div><h3>Under 1s</h3><p>Typical finality on Arc</p></div>
+<div><h3>USDC gas</h3><p>No separate gas token needed</p></div>
+</section>
+<section class="band card">
+<h2>Built on Arc and Circle infrastructure</h2>
+<p>ArcPay moves Circle’s USDC on Arc, Circle’s Layer-1 blockchain. Your wallet signs each transfer and it settles directly on-chain.</p>
+<p class="addr">USDC contract: <a href="https://explorer.testnet.arc.io/address/0x3600000000000000000000000000000000000000" target="_blank" rel="noopener">0x3600000000000000000000000000000000000000</a></p>
+</section>
 <section class="info">
 <div><h3>1. Connect</h3><p>Open ArcPay with MetaMask and approve Arc Testnet.</p></div>
 <div><h3>2. Fund</h3><p>Get free test USDC from the <a href="https://faucet.circle.com" target="_blank" rel="noopener">Circle faucet</a>.</p></div>
 <div><h3>3. Pay</h3><p>Send to an address, or share a payment link to get paid.</p></div>
+</section>
+<section class="band">
+<h2>Questions</h2>
+<details><summary>Is this real money?</summary><p>No. ArcPay runs on Arc Testnet and test USDC has no value.</p></details>
+<details><summary>Which wallets work?</summary><p>MetaMask and other EVM browser wallets. On a phone, open the site inside your wallet’s browser.</p></details>
+<details><summary>Can ArcPay access my funds?</summary><p>No. Every payment needs your approval in your wallet.</p></details>
+<details><summary>Can a sent payment be reversed?</summary><p>No. Check the recipient address before you confirm.</p></details>
 </section>
 <footer>ArcPay is a testnet demo. It never holds your funds or asks for your seed phrase.</footer>
 </main>
