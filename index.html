@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ArcPay</title>
+<title>ArcPay · USDC payments on Arc Testnet</title>
+<meta name="description" content="Send and request USDC on Arc Testnet from your own wallet.">
+<meta name="theme-color" content="#0d1b30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' aria-hidden='true'%3E%3Crect width='40' height='40' rx='12' fill='%23adc6ea'/%3E%3Cpath d='M9 14h17l-5-5M31 26H14l5 5' fill='none' stroke='%230d1b30' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d1b30;--card:#152947;--line:#2b4369;--ink:#f7f8f4;--soft:#b9c6da;--blue:#adc6ea}
@@ -31,10 +34,20 @@ a{color:var(--blue)}
 [hidden]{display:none!important}
 #badge{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#93add3;color:#17305a;border:2px solid #c3d5f0;border-radius:99px;padding:10px 18px;font-weight:600;text-decoration:none}
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body{background:radial-gradient(900px 500px at 50% -100px,#1d3a66,transparent),var(--bg)}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px}
+header .connect{padding:11px 16px}
+#hero{box-shadow:0 30px 80px #0006}
+ul{list-style:none;padding:0;display:grid;gap:10px}
+li{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.info{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:40px}
+.info div{border-top:2px solid var(--blue);padding-top:12px}.info p,footer{color:var(--soft)}
+h3{margin:0;font-family:"Space Grotesk",sans-serif}
+footer{text-align:center;font-size:.875rem;margin-top:32px}
 </style>
 </head>
 <body>
-<header><div class="brand">ArcPay</div><button class="connect">Connect wallet</button></header>
+<header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#adc6ea"/><path d="M9 14h17l-5-5M31 26H14l5 5" fill="none" stroke="#0d1b30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ArcPay</div><button class="connect">Connect wallet</button></header>
 <main>
 <p id="msg" role="status"></p>
 <section id="hero" class="card">
@@ -63,6 +76,12 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
     <button id="copy">Copy address</button> <button id="link">Copy payment link</button>
   </section>
 </div>
+<section class="info">
+<div><h3>1. Connect</h3><p>Open ArcPay with MetaMask and approve Arc Testnet.</p></div>
+<div><h3>2. Fund</h3><p>Get free test USDC from the <a href="https://faucet.circle.com" target="_blank" rel="noopener">Circle faucet</a>.</p></div>
+<div><h3>3. Pay</h3><p>Send to an address, or share a payment link to get paid.</p></div>
+</section>
+<footer>ArcPay is a testnet demo. It never holds your funds or asks for your seed phrase.</footer>
 </main>
 <a id="badge" href="https://arc.io" target="_blank" rel="noopener">Built on Arc</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
