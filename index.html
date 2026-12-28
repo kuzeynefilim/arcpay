@@ -83,11 +83,17 @@ h2{font-size:1.75rem;text-align:center}.band>p{text-align:center;color:var(--sof
 .stats h3{font-size:1.05rem}.stats p{font-size:.875rem}
 .addr{font-size:.875rem}
 #invoice{max-width:640px;margin:0 auto 16px;text-align:center;overflow-wrap:anywhere}#qr{margin-top:16px}#qr img,#qr canvas{background:#fff;padding:10px;border-radius:12px;max-width:100%}#msg a{margin:0 4px}
+/*v4*/.connect::before{content:"";display:inline-block;width:19px;height:19px;margin-right:8px;vertical-align:-4px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%207V5a1%201%200%200%200-1-1H5a2%202%200%200%200%200%204h14a1%201%200%200%201%201%201v3M3%206v12a2%202%200%200%200%202%202h14a1%201%200%200%200%201-1v-3%22/%3E%3Cpath%20d%3D%22M21%2012h-4a2%202%200%200%200%200%204h4z%22/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%207V5a1%201%200%200%200-1-1H5a2%202%200%200%200%200%204h14a1%201%200%200%201%201%201v3M3%206v12a2%202%200%200%200%202%202h14a1%201%200%200%200%201-1v-3%22/%3E%3Cpath%20d%3D%22M21%2012h-4a2%202%200%200%200%200%204h4z%22/%3E%3C/svg%3E") center/contain no-repeat}
+header .connect{white-space:nowrap;box-shadow:0 6px 20px #adc6ea33}
+header nav{background:#15294799;border:1px solid var(--line);border-radius:99px;padding:4px;justify-content:space-between;gap:2px;backdrop-filter:blur(8px)}
+header nav a{flex:1;text-align:center;font-weight:600;font-size:.9rem;padding:8px 10px}
+nav a:hover,nav a:active{background:var(--blue);color:var(--bg)}
+@media(min-width:800px){header nav{flex:0 1 460px}}
 </style>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
-<header id="top"><div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f80ed"/><stop offset="1" stop-color="#1b3f9c"/></linearGradient><clipPath id="c"><rect width="40" height="40" rx="12"/></clipPath></defs><g clip-path="url(#c)"><rect width="40" height="40" fill="url(#g)"/><g><animateTransform attributeName="transform" type="translate" values="-30 26;0 0;3 -2;32 -28" keyTimes="0;0.35;0.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M4 33l9-8M3 27l6-5M11 36l5-5" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/><path fill="#fff" d="M32 9 9 18l9 4z"/><path fill="#dbe7ff" d="M32 9 18 22l11 8z"/><path fill="#a9c2f5" d="M18 22v8l4-5z"/></g></g></svg>ArcPay</div><nav><a href="#top">Home</a><a href="#why">Why</a><a href="#how">Guide</a><a href="#infra">Network</a><a href="#faq">FAQ</a></nav><button class="connect">Connect wallet</button></header>
+<header id="top"><div class="brand"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f80ed"/><stop offset="1" stop-color="#1b3f9c"/></linearGradient><clipPath id="c"><rect width="40" height="40" rx="12"/></clipPath></defs><g clip-path="url(#c)"><rect width="40" height="40" fill="url(#g)"/><g><animateTransform attributeName="transform" type="translate" values="-30 26;0 0;3 -2;32 -28" keyTimes="0;0.35;0.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M4 33l9-8M3 27l6-5M11 36l5-5" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/><path fill="#fff" d="M32 9 9 18l9 4z"/><path fill="#dbe7ff" d="M32 9 18 22l11 8z"/><path fill="#a9c2f5" d="M18 22v8l4-5z"/></g></g></svg>ArcPay</div><nav><a href="#top">Home</a><a href="#why">Why</a><a href="#how">Guide</a><a href="#infra">Network</a><a href="#faq">FAQ</a></nav><button class="connect">Connect Wallet</button></header>
 <main>
 <p id="msg" role="status"></p>
 <section id="invoice" class="card" hidden><h2 id="ititle"></h2><p id="ibody"></p><p id="istatus" role="status"></p><button id="icheck" type="button">Check payment status</button></section>
@@ -95,7 +101,7 @@ h2{font-size:1.75rem;text-align:center}.band>p{text-align:center;color:var(--sof
   <h1>Pay anyone in USDC, instantly.</h1>
   <p>Connect MetaMask or any EVM wallet to see your balance, send payments, and receive USDC.</p>
   <ul><li>Hold and send USDC on Arc Testnet</li><li>Sub-second confirmation, fees paid in USDC</li><li>Non-custodial: your wallet signs every payment</li></ul>
-  <button class="connect">Connect wallet</button>
+  <button class="connect">Connect Wallet</button>
   <p><small>Testnet only. No real funds are used.</small></p>
 </section>
 <div id="app" class="grid" hidden>
@@ -199,7 +205,7 @@ async function refresh(){
 function show(a){
   account=a&&ethers.getAddress(a);
   $("#hero").hidden=!!account;$("#app").hidden=!account;
-  document.querySelector("header .connect").textContent=account?account.slice(0,6)+"…"+account.slice(-4):"Connect wallet";
+  document.querySelector("header .connect").textContent=account?account.slice(0,6)+"…"+account.slice(-4):"Connect Wallet";
   if(account){$("#me").textContent=account;$("#history").href=NET.blockExplorerUrls[0]+"/address/"+account}
 }
 const fail=e=>say(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.shortMessage||e.message);
