@@ -29,6 +29,8 @@ input{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px s
 a{color:var(--blue)}
 #msg{min-height:1.5em;overflow-wrap:anywhere;text-align:center}
 [hidden]{display:none!important}
+#badge{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#93add3;color:#17305a;border:2px solid #c3d5f0;border-radius:99px;padding:10px 18px;font-weight:600;text-decoration:none}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -62,6 +64,7 @@ a{color:var(--blue)}
   </section>
 </div>
 </main>
+<a id="badge" href="https://arc.io" target="_blank" rel="noopener">Built on Arc</a>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
 <script>
 const NET={chainId:"0x4CEF52",chainName:"Arc Testnet",nativeCurrency:{name:"USDC",symbol:"USDC",decimals:18},rpcUrls:["https://rpc.testnet.arc.io"],blockExplorerUrls:["https://explorer.testnet.arc.io"]};
