@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ArcPay</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1b30;--card:#152947;--line:#2b4369;--ink:#f7f8f4;--soft:#b9c6da;--blue:#adc6ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,main{max-width:960px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1,h2,.brand{font-family:"Space Grotesk",sans-serif;margin:0}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1}
+.brand{font-size:1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px}
+#hero{max-width:640px;margin:auto;text-align:center}
+ul{text-align:left;color:var(--soft);padding-left:20px}
+button,.btn{font:600 1rem "DM Sans",sans-serif;background:var(--blue);color:var(--bg);border:0;border-radius:99px;padding:14px 22px;cursor:pointer;text-decoration:none;display:inline-block}
+#hero button{width:100%;margin-top:12px}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;margin:6px 0 16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.full{grid-column:1/-1}
+#bal{font:700 clamp(2.4rem,9vw,4rem) "Space Grotesk",sans-serif}
+.addr{word-break:break-all;color:var(--soft)}
+a{color:var(--blue)}
+#msg{min-height:1.5em;overflow-wrap:anywhere;text-align:center}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="brand">ArcPay</div><button class="connect">Connect wallet</button></header>
+<main>
+<p id="msg" role="status"></p>
+<section id="hero" class="card">
+  <h1>Pay anyone in USDC, instantly.</h1>
+  <p>Connect MetaMask or any EVM wallet to see your balance, send payments, and receive USDC.</p>
+  <ul><li>Hold and send USDC on Arc Testnet</li><li>Sub-second confirmation, fees paid in USDC</li><li>Non-custodial: your wallet signs every payment</li></ul>
+  <button class="connect">Connect wallet</button>
+  <p><small>Testnet only. No real funds are used.</small></p>
+</section>
+<div id="app" class="grid" hidden>
+  <section class="card full">
+    <div>Balance on Arc Testnet</div><div id="bal">…</div>
+    <p class="addr" id="me"></p>
+    <button id="refresh">Refresh</button>
+    <p><a href="https://faucet.circle.com" target="_blank" rel="noopener">Get test USDC</a> (choose Arc Testnet). <a id="history" target="_blank" rel="noopener">View history</a></p>
+  </section>
+  <form class="card" id="send">
+    <h2>Send</h2>
+    <label>Recipient address<input id="to" placeholder="0x…" autocomplete="off" required></label>
+    <label>Amount (USDC)<input id="amt" inputmode="decimal" placeholder="1.00" required></label>
+    <button id="pay">Send USDC</button>
+  </form>
+  <section class="card">
+    <h2>Receive</h2>
+    <label>Amount to request (optional)<input id="req" inputmode="decimal"></label>
+    <button id="copy">Copy address</button> <button id="link">Copy payment link</button>
+  </section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script>
+const NET={chainId:"0x4CEF52",chainName:"Arc Testnet",nativeCurrency:{name:"USDC",symbol:"USDC",decimals:18},rpcUrls:["https://rpc.testnet.arc.io"],blockExplorerUrls:["https://explorer.testnet.arc.io"]};
+const USDC="0x3600000000000000000000000000000000000000";
+const ABI=["function balanceOf(address) view returns (uint256)","function transfer(address,uint256) returns (bool)"];
+const $=s=>document.querySelector(s);
+const say=t=>$("#msg").textContent=t;
+let account;
+const params=new URLSearchParams(location.search);
+$("#to").value=params.get("to")||"";
+$("#amt").value=params.get("amount")||"";
+
+async function onArc(){
+  if((await ethereum.request({method:"eth_chainId"})).toLowerCase()===NET.chainId.toLowerCase())return;
+  try{await ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:NET.chainId}]})}
+  catch(e){
+    if(e.code!==4902&&e.data?.originalError?.code!==4902)throw e;
+    await ethereum.request({method:"wallet_addEthereumChain",params:[NET]});
+  }
+  if((await ethereum.request({method:"eth_chainId"})).toLowerCase()!==NET.chainId.toLowerCase())throw new Error("Switch your wallet to Arc Testnet.");
+}
+const token=async signer=>{
+  const p=new ethers.BrowserProvider(ethereum);
+  return new ethers.Contract(USDC,ABI,signer?await p.getSigner(account):p);
+};
+async function refresh(){
+  await onArc();
+  const b=await(await token()).balanceOf(account);
+  $("#bal").textContent=ethers.formatUnits(b,6)+" USDC";
+}
+function show(a){
+  account=a&&ethers.getAddress(a);
+  $("#hero").hidden=!!account;$("#app").hidden=!account;
+  document.querySelector("header .connect").textContent=account?account.slice(0,6)+"…"+account.slice(-4):"Connect wallet";
+  if(account){$("#me").textContent=account;$("#history").href=NET.blockExplorerUrls[0]+"/address/"+account}
+}
+const fail=e=>say(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.shortMessage||e.message);
+
+async function connect(){
+  if(!window.ethereum){
+    if(/iPhone|iPad|Android/i.test(navigator.userAgent))location.href="https://metamask.app.link/dapp/"+location.host+location.pathname+location.search;
+    else say("No wallet found. Install MetaMask, then reload this page.");
+    return;
+  }
+  try{
+    const [a]=await ethereum.request({method:"eth_requestAccounts"});
+    show(a);say("");await refresh();
+  }catch(e){fail(e)}
+}
+document.querySelectorAll(".connect").forEach(b=>b.onclick=connect);
+$("#refresh").onclick=()=>refresh().catch(fail);
+
+$("#send").onsubmit=async ev=>{
+  ev.preventDefault();
+  const to=$("#to").value.trim(),amt=$("#amt").value.trim().replace(",",".");
+  if(!ethers.isAddress(to)||to===ethers.ZeroAddress)return say("Enter a valid recipient address.");
+  if(!/^\d+(\.\d{1,6})?$/.test(amt)||!(+amt>0))return say("Enter an amount above 0, with up to 6 decimals.");
+  $("#pay").disabled=true;
+  try{
+    await onArc();
+    say("Confirm the payment in your wallet.");
+    const tx=await(await token(true)).transfer(to,ethers.parseUnits(amt,6));
+    say("Sending…");
+    await tx.wait();
+    say("Sent "+amt+" USDC. ");
+    const a=document.createElement("a");a.href=NET.blockExplorerUrls[0]+"/tx/"+tx.hash;a.target="_blank";a.textContent="View transaction";
+    $("#msg").append(a);
+    $("#amt").value="";await refresh();
+  }catch(e){fail(e)}
+  finally{$("#pay").disabled=false}
+};
+const copy=t=>navigator.clipboard.writeText(t).then(()=>say("Copied."),()=>say(t));
+$("#copy").onclick=()=>copy(account);
+$("#link").onclick=()=>{
+  const u=new URL(location.origin+location.pathname);u.searchParams.set("to",account);
+  const v=$("#req").value.trim().replace(",",".");if(v)u.searchParams.set("amount",v);
+  copy(u.href);
+};
+window.ethereum?.on?.("accountsChanged",([a])=>{show(a);if(a)refresh().catch(fail)});
+window.ethereum?.on?.("chainChanged",()=>{if(account)$("#bal").textContent="Press Refresh"});
+</script>
+</body>
+</html>
