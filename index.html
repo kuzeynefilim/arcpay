@@ -50,10 +50,31 @@ header,main{max-width:1080px}
 .band{margin-top:40px}.band h2{margin-bottom:12px}
 details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:600}details p{color:var(--soft);margin:8px 0 0}
 @media(min-width:800px){#hero:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;gap:12px 40px;text-align:left;align-items:center;padding:48px}#hero h1{grid-column:1}#hero>p{grid-column:1;margin:0}#hero>button{grid-column:1}#hero ul{grid-column:2;grid-row:1/span 4}}
+html{scroll-behavior:smooth}
+header{flex-wrap:wrap}header nav{display:flex;gap:4px;order:3;width:100%;overflow-x:auto}
+nav a{color:var(--soft);text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:99px}nav a:hover{background:var(--card);color:var(--ink)}
+@media(min-width:800px){header nav{order:0;width:auto}}
+section{scroll-margin-top:16px}
+.logo{filter:drop-shadow(0 0 8px #adc6ea88);animation:glow 3s ease-in-out infinite}
+.logo .a1{animation:slide 2s ease-in-out infinite}.logo .a2{animation:slide 2s ease-in-out infinite reverse}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#adc6ea,transparent),radial-gradient(1px 1px at 160px 60px,#fff,transparent);background-size:200px 180px;animation:twinkle 4s ease-in-out infinite}
+.sky i+i{background-size:310px 270px;animation-delay:-2s}
+.sky svg{position:absolute;width:54px;color:#adc6ea;opacity:.18;animation:float 9s ease-in-out infinite}
+.sky svg:nth-of-type(1){left:6%;top:18%}.sky svg:nth-of-type(2){right:8%;top:28%;width:80px;animation-delay:-2s}.sky svg:nth-of-type(3){left:12%;top:62%;width:40px;animation-delay:-4s}.sky svg:nth-of-type(4){right:14%;top:74%;animation-delay:-6s}.sky svg:nth-of-type(5){left:48%;top:88%;width:66px;animation-delay:-3s}
+#hero:not([hidden]),.info,.band{animation:rise .8s ease both}
+.stats div,li{transition:transform .25s,border-color .25s}.stats div:hover,li:hover{transform:translateY(-4px);border-color:var(--blue)}
+@keyframes slide{50%{transform:translateX(3px)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 16px #adc6eacc)}}
+@keyframes twinkle{50%{opacity:.3}}
+@keyframes float{50%{transform:translateY(-30px) rotate(12deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#adc6ea"/><path d="M9 14h17l-5-5M31 26H14l5 5" fill="none" stroke="#0d1b30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ArcPay</div><button class="connect">Connect wallet</button></header>
+<div class="sky" aria-hidden="true"><i></i><i></i><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h16l-5-5M29 24H13l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h16l-5-5M29 24H13l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h16l-5-5M29 24H13l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h16l-5-5M29 24H13l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 16h16l-5-5M29 24H13l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+<header id="top"><div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#adc6ea"/><path class="a1" d="M9 14h17l-5-5" fill="none" stroke="#0d1b30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path class="a2" d="M31 26H14l5 5" fill="none" stroke="#0d1b30" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ArcPay</div><nav><a href="#top">Home</a><a href="#how">How it works</a><a href="#infra">Infrastructure</a><a href="#faq">FAQ</a></nav><button class="connect">Connect wallet</button></header>
 <main>
 <p id="msg" role="status"></p>
 <section id="hero" class="card">
@@ -93,12 +114,12 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 <p>ArcPay moves Circle’s USDC on Arc, Circle’s Layer-1 blockchain. Your wallet signs each transfer and it settles directly on-chain.</p>
 <p class="addr">USDC contract: <a href="https://explorer.testnet.arc.io/address/0x3600000000000000000000000000000000000000" target="_blank" rel="noopener">0x3600000000000000000000000000000000000000</a></p>
 </section>
-<section class="info">
+<section class="info" id="how">
 <div><h3>1. Connect</h3><p>Open ArcPay with MetaMask and approve Arc Testnet.</p></div>
 <div><h3>2. Fund</h3><p>Get free test USDC from the <a href="https://faucet.circle.com" target="_blank" rel="noopener">Circle faucet</a>.</p></div>
 <div><h3>3. Pay</h3><p>Send to an address, or share a payment link to get paid.</p></div>
 </section>
-<section class="band">
+<section class="band" id="faq">
 <h2>Questions</h2>
 <details><summary>Is this real money?</summary><p>No. ArcPay runs on Arc Testnet and test USDC has no value.</p></details>
 <details><summary>Which wallets work?</summary><p>MetaMask and other EVM browser wallets. On a phone, open the site inside your wallet’s browser.</p></details>
