@@ -17,7 +17,7 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 Testnet demo. Wallet payments and the CCTP bridge have **not yet been verified end to end**.
 
 ## Smart contract
-`contracts/ArcPayInvoices.sol` marks each invoice as paid on-chain and blocks double payment. It never holds funds. It is not deployed yet: open `deploy.html` on the live site, then put the address in `js/config.js`.
+`contracts/ArcPayInvoices.sol` marks each invoice as paid on-chain and blocks double payment. It never holds funds. Deployed on Arc Testnet: [`0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2`](https://explorer.testnet.arc.io/address/0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2).
 
 Tests: `npm ci && pip install -r requirements.txt && npm run compile && npm test`. The contract has not been audited.
 

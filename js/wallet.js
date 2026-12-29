@@ -32,7 +32,7 @@ function show(a){
   document.querySelector("header .connect").textContent=account?account.slice(0,6)+"…"+account.slice(-4):"Connect Wallet";
   if(account){$("#me").textContent=account;$("#history").href=NET.blockExplorerUrls[0]+"/address/"+account}
 }
-const fail=e=>say(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.shortMessage||e.message);
+const fail=e=>say(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.info?.error?.message||e.error?.message||e.shortMessage||e.message);
 
 async function connect(){
   if(!window.ethereum){

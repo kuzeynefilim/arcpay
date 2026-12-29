@@ -40,7 +40,7 @@ async function finish(){
 }
 async function run(job){
   $("#cgo").disabled=$("#cres").disabled=true;
-  try{await job()}catch(e){cs(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.shortMessage||e.message)}
+  try{await job()}catch(e){cs(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.info?.error?.message||e.error?.message||e.shortMessage||e.message)}
   finally{$("#cgo").disabled=$("#cres").disabled=false}
 }
 $("#cres").onclick=()=>run(finish);

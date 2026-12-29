@@ -32,7 +32,7 @@ if (ethers.isAddress(INVOICE_CONTRACT) && params.get("id") && params.get("amount
       await tx.wait();
       out.replaceChildren("Invoice paid. ", receiptLink(tx.hash, "Open receipt"));
     } catch (e) {
-      out.textContent = e.shortMessage || e.message;
+      out.textContent = e.info?.error?.message || e.error?.message || e.shortMessage || e.message;
     } finally { btn.disabled = false; }
   };
 }
