@@ -82,3 +82,6 @@ nav a:hover,nav a:active{background:var(--blue);color:var(--bg)}
 .sky i,#hero:not([hidden]),.info,.band,.logo{animation:none!important}.logo{filter:none}header nav{backdrop-filter:none;background:#152947}#hero{box-shadow:none}
 .stats div,li{transition:none}.stats div:hover,li:hover{transform:none}
 header nav a{font-size:.82rem;padding:8px 4px}
+
+#msg:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;max-width:640px;margin:auto;padding:14px 16px;background:#fff;color:#0d1b30;border-radius:14px;box-shadow:0 10px 40px #000a;max-height:40vh;overflow:auto}
+#msg:not(:empty) a{color:#1b3f9c}
