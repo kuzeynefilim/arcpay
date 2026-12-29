@@ -38,6 +38,8 @@ Open http://localhost:8000. No build step.
 | `js/payments.js` | Payment links, QR, status, receipts |
 | `js/bridge.js` | CCTP V2 bridge |
 | `js/nav.js` | Home link |
+| `js/extras.js` | Invoices, history, language |
+| `js/tabs.js` | Tabs and Turkish text |
 | `docs/` | How it works |
 
 ## Docs

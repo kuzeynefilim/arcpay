@@ -17,7 +17,7 @@
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i></div>
-<header id="top"><a class="brand" href="./" aria-label="ArcPay home"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f80ed"/><stop offset="1" stop-color="#1b3f9c"/></linearGradient><clipPath id="c"><rect width="40" height="40" rx="12"/></clipPath></defs><g clip-path="url(#c)"><rect width="40" height="40" fill="url(#g)"/><g><animateTransform attributeName="transform" type="translate" values="-30 26;0 0;3 -2;32 -28" keyTimes="0;0.35;0.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M4 33l9-8M3 27l6-5M11 36l5-5" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/><path fill="#fff" d="M32 9 9 18l9 4z"/><path fill="#dbe7ff" d="M32 9 18 22l11 8z"/><path fill="#a9c2f5" d="M18 22v8l4-5z"/></g></g></svg>ArcPay</a><nav><a href="#top">Home</a><a href="#why">Why</a><a href="#how">Guide</a><a href="#infra">Network</a><a href="#faq">FAQ</a><a href="https://github.com/kuzeynefilim/arcpay" target="_blank" rel="noopener">GitHub</a></nav><button class="connect">Connect Wallet</button></header>
+<header id="top"><a class="brand" href="./" aria-label="ArcPay home"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2f80ed"/><stop offset="1" stop-color="#1b3f9c"/></linearGradient><clipPath id="c"><rect width="40" height="40" rx="12"/></clipPath></defs><g clip-path="url(#c)"><rect width="40" height="40" fill="url(#g)"/><g><animateTransform attributeName="transform" type="translate" values="-30 26;0 0;3 -2;32 -28" keyTimes="0;0.35;0.65;1" dur="2.4s" repeatCount="indefinite"/><path d="M4 33l9-8M3 27l6-5M11 36l5-5" stroke="#fff" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/><path fill="#fff" d="M32 9 9 18l9 4z"/><path fill="#dbe7ff" d="M32 9 18 22l11 8z"/><path fill="#a9c2f5" d="M18 22v8l4-5z"/></g></g></svg>ArcPay</a><nav><a href="#top">Home</a><a href="#why">Why</a><a href="#how">Guide</a><a href="#faq">FAQ</a><a href="https://github.com/kuzeynefilim/arcpay" target="_blank" rel="noopener">GitHub</a></nav><button class="connect">Connect Wallet</button></header>
 <main>
 <p id="msg" role="status"></p>
 <section id="invoice" class="card" hidden><h2 id="ititle"></h2><p id="ibody"></p><p id="istatus" role="status"></p><button id="icheck" type="button">Check payment status</button></section>
@@ -58,12 +58,6 @@
     <p id="cstat" role="status"></p>
   </form>
 </div>
-<section class="info stats">
-<div><h3>Arc Testnet</h3><p>Network, chain ID 5042002</p></div>
-<div><h3>Circle USDC</h3><p>Digital dollar used for payments</p></div>
-<div><h3>Under 1s</h3><p>Typical finality on Arc</p></div>
-<div><h3>USDC gas</h3><p>No separate gas token needed</p></div>
-</section>
 <section class="band" id="why">
 <h2>Why ArcPay?</h2>
 <p>A simple way to request and send USDC: share a link, the payer checks the details and approves in their own wallet.</p>
@@ -82,13 +76,9 @@
 <div><h3>3. Pay</h3><p>Send to an address, or share a payment link to get paid.</p></div>
 </div>
 </section>
-<section class="band card" id="infra">
-<h2>Built on Arc and Circle infrastructure</h2>
-<p>ArcPay moves Circle’s USDC on Arc, Circle’s Layer-1 blockchain. Your wallet signs each transfer and it settles directly on-chain.</p>
-<p class="addr">USDC contract: <a href="https://explorer.testnet.arc.io/address/0x3600000000000000000000000000000000000000" target="_blank" rel="noopener">0x3600000000000000000000000000000000000000</a></p>
-</section>
 <section class="band" id="faq">
 <h2>Questions</h2>
+<details><summary>What is ArcPay built on?</summary><p>Circle’s USDC on Arc Testnet (chain ID 5042002). The network fee is also paid in USDC.</p><p class="addr"><a href="https://explorer.testnet.arc.io/address/0x3600000000000000000000000000000000000000" target="_blank" rel="noopener">0x3600000000000000000000000000000000000000</a></p></details>
 <details><summary>Is this real money?</summary><p>No. ArcPay runs on Arc Testnet and test USDC has no value.</p></details>
 <details><summary>Which wallets work?</summary><p>MetaMask and other EVM browser wallets. On a phone, open the site inside your wallet’s browser.</p></details>
 <details><summary>Can ArcPay access my funds?</summary><p>No. Every payment needs your approval in your wallet.</p></details>
@@ -105,5 +95,6 @@
 <script src="js/invoice.js"></script>
 <script src="js/nav.js"></script>
 <script src="js/extras.js"></script>
+<script src="js/tabs.js"></script>
 </body>
 </html>
