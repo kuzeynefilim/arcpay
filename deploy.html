@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deploy ArcPayInvoices</title><link rel="stylesheet" href="assets/style.css"></head>
+<body><main><section class="card">
+<h2>Deploy the invoice contract</h2>
+<p>Deploys ArcPayInvoices to Arc Testnet from your wallet. A small USDC gas fee applies.</p>
+<button id="go">Connect and deploy</button>
+<p id="out" class="addr" role="status"></p>
+</section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+<script>
+const out=document.getElementById("out");
+document.getElementById("go").onclick=async ev=>{
+  if(!window.ethereum){out.textContent="Open this page in your wallet's browser.";return}
+  ev.target.disabled=true;
+  try{
+    await ethereum.request({method:"eth_requestAccounts"});
+    const chainId="0x4CEF52";
+    try{await ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId}]})}
+    catch(e){await ethereum.request({method:"wallet_addEthereumChain",params:[{chainId,chainName:"Arc Testnet",nativeCurrency:{name:"USDC",symbol:"USDC",decimals:18},rpcUrls:["https://rpc.testnet.arc.io"],blockExplorerUrls:["https://explorer.testnet.arc.io"]}]})}
+    if(Number(await ethereum.request({method:"eth_chainId"}))!==5042002)throw new Error("Switch your wallet to Arc Testnet.");
+    const a=await(await fetch("contracts/ArcPayInvoices.json")).json();
+    const signer=await new ethers.BrowserProvider(ethereum).getSigner();
+    out.textContent="Confirm in your wallet…";
+    const c=await new ethers.ContractFactory(a.abi,a.bytecode,signer).deploy("0x3600000000000000000000000000000000000000");
+    await c.waitForDeployment();
+    out.textContent="Contract address: "+await c.getAddress();
+  }catch(e){out.textContent=e.shortMessage||e.message;ev.target.disabled=false}
+};
+</script></body></html>

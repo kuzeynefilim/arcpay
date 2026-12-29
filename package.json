@@ -1,0 +1,9 @@
+{
+  "name": "arcpay",
+  "private": true,
+  "scripts": {
+    "compile": "node scripts/compile.js",
+    "test": "python3 test/test_invoices.py"
+  },
+  "devDependencies": { "solc": "0.8.26" }
+}
