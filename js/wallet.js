@@ -71,10 +71,6 @@ $("#send").onsubmit=async ev=>{
 };
 const copy=t=>navigator.clipboard.writeText(t).then(()=>say("Copied."),()=>say(t));
 $("#copy").onclick=()=>copy(account);
-$("#link").onclick=()=>{
-  const u=new URL(location.origin+location.pathname);u.searchParams.set("to",account);
-  const v=$("#req").value.trim().replace(",",".");if(v)u.searchParams.set("amount",v);
-  copy(u.href);
-};
 window.ethereum?.on?.("accountsChanged",([a])=>{show(a);if(a)refresh().catch(fail)});
 window.ethereum?.on?.("chainChanged",()=>{if(account)$("#bal").textContent="Press Refresh"});
+$("#msg").onclick=e=>{if(e.target.tagName!=="A")say("")};

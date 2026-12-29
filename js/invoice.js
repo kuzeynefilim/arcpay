@@ -3,6 +3,7 @@ if (ethers.isAddress(INVOICE_CONTRACT) && params.get("id") && params.get("amount
   const abi = ["function pay(bytes32,address,uint256)", "function paid(bytes32) view returns (bool)", "function key(bytes32,address,uint256) pure returns (bytes32)"];
   const args = () => [ethers.id(params.get("id")), params.get("to"), ethers.parseUnits(params.get("amount"), 6)];
   const out = $("#istatus");
+  $("#send").hidden = true; // paying with the plain form would not mark the invoice as paid
   const isPaid = async () => {
     const c = new ethers.Contract(INVOICE_CONTRACT, abi, rpc);
     return c.paid(await c.key(...args()));
@@ -24,9 +25,13 @@ if (ethers.isAddress(INVOICE_CONTRACT) && params.get("id") && params.get("amount
       if (await isPaid()) { out.textContent = "This invoice is already paid."; return; }
       await onArc();
       const signer = await new ethers.BrowserProvider(ethereum).getSigner(account);
-      const usdc = new ethers.Contract(USDC, ["function approve(address,uint256) returns (bool)"], signer);
-      out.textContent = "Step 1 of 2: approve USDC.";
-      await (await usdc.approve(INVOICE_CONTRACT, args()[2])).wait();
+      const usdc = new ethers.Contract(USDC, ["function approve(address,uint256) returns (bool)", "function allowance(address,address) view returns (uint256)", "function balanceOf(address) view returns (uint256)"], signer);
+      const value = args()[2];
+      if (await usdc.balanceOf(account) < value) { out.textContent = "Not enough USDC on Arc Testnet."; return; }
+      if (await usdc.allowance(account, INVOICE_CONTRACT) < value) {
+        out.textContent = "Step 1 of 2: approve USDC.";
+        await (await usdc.approve(INVOICE_CONTRACT, value)).wait();
+      }
       out.textContent = "Step 2 of 2: confirm the payment.";
       const tx = await new ethers.Contract(INVOICE_CONTRACT, abi, signer).pay(...args());
       await tx.wait();

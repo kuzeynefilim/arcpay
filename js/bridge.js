@@ -33,7 +33,13 @@ async function finish(){
   if(!msg)throw new Error("Not ready yet. Press Finish pending transfer later.");
   const signer=await switchTo(NET);
   cs("Confirm the final step on Arc.");
-  const tx=await new ethers.Contract(TRANSMITTER,["function receiveMessage(bytes,bytes) returns (bool)"],signer).receiveMessage(msg.message,msg.attestation);
+  const t=new ethers.Contract(TRANSMITTER,["function receiveMessage(bytes,bytes) returns (bool)"],signer);
+  let tx;
+  try{tx=await t.receiveMessage(msg.message,msg.attestation)}
+  catch(e){
+    if(/nonce already used/i.test(e.reason||e.shortMessage||e.message)){save(null);cs("This transfer was already completed on Arc.");return}
+    throw e;
+  }
   await tx.wait();
   save(null);
   $("#cstat").replaceChildren("USDC arrived on Arc. ",receiptLink(tx.hash,"Open receipt"));
@@ -66,7 +72,7 @@ $("#cctp").onsubmit=ev=>{
     const messenger=new ethers.Contract(MESSENGER,["function depositForBurn(uint256,uint32,bytes32,address,bytes32,uint256,uint32)"],signer);
     const tx=await messenger.depositForBurn(value,26,ethers.zeroPadValue(to,32),src.usdc,ethers.ZeroHash,maxFee,1000);
     save({hash:tx.hash,domain:src.domain});
-    await tx.wait();
+    try{await tx.wait()}catch(e){if(e.code==="CALL_EXCEPTION")save(null);throw e}
     await finish();
   });
 };
