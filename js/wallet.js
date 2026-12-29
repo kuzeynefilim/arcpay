@@ -2,7 +2,7 @@ const NET={chainId:"0x4CEF52",chainName:"Arc Testnet",nativeCurrency:{name:"USDC
 const USDC="0x3600000000000000000000000000000000000000";
 const ABI=["function balanceOf(address) view returns (uint256)","function transfer(address,uint256) returns (bool)"];
 const $=s=>document.querySelector(s);
-const say=t=>$("#msg").textContent=t;
+const say=t=>$("#msg").textContent=typeof tr==="function"?tr(t):t;
 let account;
 const params=new URLSearchParams(location.search);
 $("#to").value=params.get("to")||"";

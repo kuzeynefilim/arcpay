@@ -11,6 +11,7 @@ $("#link").onclick=async()=>{
   $("#qr").textContent="";
   try{new QRCode($("#qr"),{text:u.href,width:220,height:220,correctLevel:QRCode.CorrectLevel.L})}catch(e){say("QR could not be created.")}
   copy(u.href);
+  saveInvoice(u.href);
 };
 function receiptLink(hash,text){const a=document.createElement("a");a.href="?tx="+hash;a.textContent=text;return a}
 async function receipt(hash){

@@ -11,6 +11,8 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - Payment requests with a link and QR code
 - On-chain payment status check and shareable receipts
 - Bridge USDC from Base Sepolia or Ethereum Sepolia with Circle CCTP V2
+- My invoices list and transaction history
+- English and Turkish (main interface)
 - No accounts, no backend, non-custodial
 
 ## Status

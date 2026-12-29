@@ -85,3 +85,5 @@ header nav a{font-size:.82rem;padding:8px 4px}
 
 #msg:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;max-width:640px;margin:auto;padding:14px 16px;background:#fff;color:#0d1b30;border-radius:14px;box-shadow:0 10px 40px #000a;max-height:40vh;overflow:auto}
 #msg:not(:empty) a{color:#1b3f9c}
+#lang{background:none;border:1px solid var(--line);color:var(--ink);padding:4px 10px;font-size:.8rem}
+#invoices,#hlist{overflow-wrap:anywhere}
