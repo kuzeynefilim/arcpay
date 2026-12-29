@@ -2,7 +2,7 @@
 
 Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 
-**Live:** https://arcpaycircle.vercel.app
+**Live:** https://payonarc.vercel.app
 
 ![ArcPay desktop](screenshots/desktop.png)
 
