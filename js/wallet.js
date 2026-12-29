@@ -29,6 +29,7 @@ async function refresh(){
 function show(a){
   account=a&&ethers.getAddress(a);
   $("#hero").hidden=!!account;$("#app").hidden=!account;
+  document.body.classList.toggle("on",!!account);
   document.querySelector("header .connect").textContent=account?account.slice(0,6)+"…"+account.slice(-4):"Connect Wallet";
   if(account){$("#me").textContent=account;$("#history").href=NET.blockExplorerUrls[0]+"/address/"+account}
 }

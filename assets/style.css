@@ -89,3 +89,5 @@ header nav a{font-size:.82rem;padding:8px 4px}
 #invoices,#hlist{overflow-wrap:anywhere}
 .off{display:none!important}.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}.tabs button{flex:1;padding:10px 4px;font-size:.9rem;background:none;color:var(--soft)}.tabs button[aria-pressed="true"]{background:var(--blue);color:var(--bg)}
 #app{grid-template-columns:minmax(0,1fr);max-width:640px;margin:auto}
+#msg:empty{display:none}
+body.on #why,body.on #how,body.on nav a[href="#why"],body.on nav a[href="#how"]{display:none}

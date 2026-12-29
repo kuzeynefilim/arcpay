@@ -16,7 +16,7 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - No accounts, no backend, non-custodial
 
 ## Status
-Testnet demo. Wallet payments and the CCTP bridge have **not yet been verified end to end**.
+Testnet demo. Sending USDC and on-chain receipts work on Arc Testnet ([example transaction](https://explorer.testnet.arc.io/tx/0xa6359b1c37e74528f294f1a43bed96646be961a8eebc56e70301498bdf4d4e58)). Invoice contract payments and the CCTP bridge have **not yet been verified end to end**.
 
 ## Smart contract
 `contracts/ArcPayInvoices.sol` marks each invoice as paid on-chain and blocks double payment. It never holds funds. Deployed on Arc Testnet: [`0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2`](https://explorer.testnet.arc.io/address/0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2).
