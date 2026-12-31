@@ -28,7 +28,7 @@
   let frame = 0;
   const stop = () => cancelAnimationFrame(frame);
   ["touchstart", "wheel"].forEach(e => addEventListener(e, stop, { passive: true }));
-  document.querySelector("header nav").addEventListener("click", ev => {
+  document.querySelector("header nav")?.addEventListener("click", ev => {
     const link = ev.target.closest('a[href^="#"]');
     const target = link && document.querySelector(link.getAttribute("href"));
     if (!target) return;

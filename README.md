@@ -12,8 +12,8 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - On-chain payment status check and shareable receipts
 - Bridge USDC from Base Sepolia or Ethereum Sepolia with Circle CCTP V2
 - My invoices list with due dates and CSV export
-- Shareable receipts and transaction history
-- English and Turkish (main interface)
+- Transaction history
+- English and Turkish (main interface; some messages stay in English)
 - Night mode
 - No accounts, no backend, non-custodial
 
@@ -40,6 +40,11 @@ Open http://localhost:8000. No build step.
 | `js/payments.js` | Payment links, QR, status, receipts |
 | `js/bridge.js` | CCTP V2 bridge |
 | `js/nav.js` | Home link |
+| `js/config.js` | Invoice contract address |
+| `js/invoice.js` | Pay and verify invoices on-chain |
+| `js/theme.js` | Night mode, menu scrolling |
+| `contracts/` | Solidity invoice contract |
+| `test/` | Contract tests (run in CI) |
 | `js/extras.js` | Invoices, history, language |
 | `js/tabs.js` | Tabs and Turkish text |
 | `js/more.js` | Due dates, sharing, CSV |
