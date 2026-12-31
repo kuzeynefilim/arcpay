@@ -116,3 +116,33 @@ header .connect{background:var(--ink);color:#fff;box-shadow:none}
 #hero .preview{grid-column:2;grid-row:1/span 4;margin:0}
 #hero ul{grid-column:1;grid-row:auto;justify-content:flex-start}
 }
+
+/* Night mode */
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1016;--card:#171a23;--line:#2a2f3d;--ink:#f2f3f7;--soft:#a7adbd;--blue:#7d95ff}
+:root[data-theme="dark"] header .connect,:root[data-theme="dark"] .preview b{background:#f2f3f7;color:#14161c}
+:root[data-theme="dark"] #msg:not(:empty){background:#f2f3f7;color:#14161c}
+:root[data-theme="dark"] #msg:not(:empty) a{color:#2845d6}
+#theme{background:var(--card);border:1px solid var(--line);color:var(--ink);width:42px;height:42px;padding:0;margin-left:auto;flex:none}
+@media(min-width:800px){#theme{margin-left:0}header nav{margin-left:auto}}
+
+/* Living emblem */
+.logo{border-radius:12px;animation:shine 2.6s ease-in-out infinite,bob 3.2s ease-in-out infinite!important}
+.logo circle{transform-origin:28px 30px;animation:dot 1.6s ease-in-out infinite}
+@keyframes shine{0%,100%{box-shadow:0 0 6px #5b7cff66}50%{box-shadow:0 0 22px 4px #7b5cffcc}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes dot{50%{transform:scale(1.35)}}
+#hero h1{background:linear-gradient(100deg,var(--ink) 45%,#4b6bff 70%,#8b4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.preview{animation:bob 6s ease-in-out infinite}
+
+/* Phones (iOS and Android) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,.tabs button,nav a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,select{font-size:16px;min-width:0;max-width:100%}
+input[type="date"]{-webkit-appearance:none;appearance:none;min-height:52px}
+header,main{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+header nav{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+header nav a{flex:1 0 auto}
+@media(max-width:420px){.brand{font-size:1.25rem;gap:8px}.logo{width:36px;height:36px}header{gap:8px}header .connect{padding:10px 12px;font-size:.85rem}#theme{width:38px;height:38px}.stats{gap:10px}}
+@media(max-width:350px){header .connect::before{display:none}.brand{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.logo,.logo circle,.preview{animation:none!important}}

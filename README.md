@@ -14,6 +14,7 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - My invoices list with due dates and CSV export
 - Shareable receipts and transaction history
 - English and Turkish (main interface)
+- Night mode
 - No accounts, no backend, non-custodial
 
 ## Status
