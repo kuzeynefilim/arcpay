@@ -6,6 +6,7 @@ $("#link").onclick=async()=>{
   const u=new URL(location.origin+location.pathname);u.searchParams.set("to",account);
   if(v)u.searchParams.set("amount",v);
   u.searchParams.set("id",ethers.hexlify(ethers.randomBytes(8)));
+  const d=$("#due")?.value;if(d)u.searchParams.set("due",d);
   const m=$("#memo").value.trim();if(m)u.searchParams.set("memo",m);
   try{u.searchParams.set("b",await rpc.getBlockNumber())}catch(e){}
   $("#qr").textContent="";

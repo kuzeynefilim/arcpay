@@ -22,17 +22,20 @@ const TR = {
   "Enter a valid amount.":"Geçerli bir tutar gir.","Privacy":"Gizlilik","Risk":"Risk"
 };
 let lang = store.get("arcpay-lang", "en");
-const tr = t => (lang === "tr" && TR[t]) || t;
+const RULES = [];
+const look = k => { if (Object.hasOwn(TR, k)) return TR[k]; for (const [re, f] of RULES) { const m = k.match(re); if (m) return f(m); } };
+const tr = t => (lang === "tr" && look(t)) || t;
 const originals = new Map();
 function translate() {
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     if (n.parentElement.closest("script,#msg")) continue;
     const known = originals.get(n);
-    const en = known && (n.nodeValue === known || n.nodeValue === tr(known) || n.nodeValue === TR[known]) ? known : n.nodeValue;
-    if (!TR[en.trim()]) continue;
+    const en = known && (n.nodeValue === known || n.nodeValue === tr(known) || n.nodeValue === known.replace(known.trim(), look(known.trim()))) ? known : n.nodeValue;
+    const found = look(en.trim());
+    if (!found) continue;
     originals.set(n, en);
-    n.nodeValue = lang === "tr" ? en.replace(en.trim(), TR[en.trim()]) : en;
+    n.nodeValue = lang === "tr" ? en.replace(en.trim(), found) : en;
   }
   document.documentElement.lang = lang;
   $("#lang").textContent = lang === "tr" ? "EN" : "TR";
@@ -46,14 +49,15 @@ $("#refresh").after(" ", Object.assign(el("button", "Disconnect"), { type: "butt
 const invKey = () => "arcpay-invoices-" + account;
 function saveInvoice(href) {
   const q = new URL(href).searchParams;
-  store.set(invKey(), [{ href, id: q.get("id"), to: q.get("to"), amount: q.get("amount"), memo: q.get("memo") }, ...store.get(invKey(), [])].slice(0, 10));
+  store.set(invKey(), [{ href, id: q.get("id"), to: q.get("to"), amount: q.get("amount"), memo: q.get("memo"), due: q.get("due") }, ...store.get(invKey(), [])].slice(0, 10));
   renderInvoices();
 }
 async function renderInvoices() {
   const list = $("#invoices"), items = store.get(invKey(), []);
   list.replaceChildren(...(items.length ? [] : [el("li", tr("No invoices yet."))]));
   for (const i of items) {
-    const state = el("b", tr(i.amount ? "Waiting" : "Unknown"));
+    const late = i.due && new Date(i.due + "T23:59:59") < new Date();
+    const state = el("b", tr(!i.amount ? "Unknown" : late ? "Overdue" : "Waiting"));
     const open = el("a", tr("Open")); open.href = i.href;
     const li = el("li"); li.append((i.amount || "?") + " USDC " + (i.memo || "") + " · ", state, " · ", open); list.append(li);
     if (!i.amount || !i.id || !ethers.isAddress(INVOICE_CONTRACT)) continue;
