@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f5f2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%2314161c%22/%3E%3Cpath%20d%3D%22M13%2030V11h8.5a7%207%200%200%201%200%2014H18%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2230%22%20r%3D%223.2%22%20fill%3D%22%235b7cff%22/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Sora:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=9">
 <meta property="og:title" content="ArcPay · USDC payment requests on Arc Testnet">
 <meta property="og:description" content="Request, send and bridge USDC from your own wallet.">
 <meta property="og:image" content="https://payonarc.vercel.app/screenshots/og.png">
@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header id="top"><a class="brand" href="./" aria-label="ArcPay home"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#14161c"/><path d="M13 30V11h8.5a7 7 0 0 1 0 14H18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="30" r="3.2" fill="#5b7cff"/></svg>ArcPay</a><nav><a href="#top">Home</a><a href="#why">Why</a><a href="#how">Guide</a><a href="#faq">FAQ</a><a href="https://github.com/kuzeynefilim/arcpay" target="_blank" rel="noopener">GitHub</a></nav><button class="connect">Connect Wallet</button></header>
+<header id="top"><a class="brand" href="./" aria-label="ArcPay home"><svg class="logo" aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#14161c"/><path d="M13 30V11h8.5a7 7 0 0 1 0 14H18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="30" r="3.2" fill="#5b7cff"/><defs><clipPath id="lc"><rect width="40" height="40" rx="11"/></clipPath><linearGradient id="lg"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#lc)"><g transform="rotate(20 20 20)"><rect x="-20" y="-10" width="11" height="60" fill="url(#lg)"><animate attributeName="x" values="-20;50;50" keyTimes="0;0.45;1" dur="2.8s" repeatCount="indefinite"/></rect></g></g></svg>ArcPay</a><nav><a href="#top">Home</a><a href="#why">Why</a><a href="#how">Guide</a><a href="#faq">FAQ</a><a href="https://github.com/kuzeynefilim/arcpay" target="_blank" rel="noopener">GitHub</a></nav><button class="connect">Connect Wallet</button></header>
 <main>
 <p id="msg" role="status"></p>
 <section id="invoice" class="card" hidden><h2 id="ititle"></h2><p id="ibody"></p><p id="istatus" role="status"></p><button id="icheck" type="button">Check payment status</button></section>
@@ -87,16 +87,16 @@
 <footer><a id="badge" href="https://arc.io" target="_blank" rel="noopener">Built on Arc</a><br>ArcPay is a testnet demo. It never holds your funds or asks for your seed phrase.<br>Open source: <a href="https://github.com/kuzeynefilim/arcpay" target="_blank" rel="noopener">view the code on GitHub</a><br>Independent project, not affiliated with Circle or Arc.<br><a href="privacy.html">Privacy</a> · <a href="risk.html">Risk</a></footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/wallet.js"></script>
+<script src="js/config.js?v=9"></script>
+<script src="js/wallet.js?v=9"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/payments.js"></script>
-<script src="js/bridge.js"></script>
-<script src="js/invoice.js"></script>
-<script src="js/nav.js"></script>
-<script src="js/extras.js"></script>
-<script src="js/tabs.js"></script>
-<script src="js/more.js"></script>
-<script src="js/theme.js"></script>
+<script src="js/payments.js?v=9"></script>
+<script src="js/bridge.js?v=9"></script>
+<script src="js/invoice.js?v=9"></script>
+<script src="js/nav.js?v=9"></script>
+<script src="js/extras.js?v=9"></script>
+<script src="js/tabs.js?v=9"></script>
+<script src="js/more.js?v=9"></script>
+<script src="js/theme.js?v=9"></script>
 </body>
 </html>

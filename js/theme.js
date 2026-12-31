@@ -38,7 +38,6 @@
     const from = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     const to = Math.max(0, Math.min(max, from + target.getBoundingClientRect().top - 16));
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, to);
     let start;
     const step = now => {
       start ??= now;
