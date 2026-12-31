@@ -22,3 +22,30 @@
   dark.addEventListener?.("change", apply);
   apply();
 })();
+
+// Slow, eased scrolling for the header menu (works where CSS smooth scrolling does not).
+(() => {
+  let frame = 0;
+  const stop = () => cancelAnimationFrame(frame);
+  ["touchstart", "wheel"].forEach(e => addEventListener(e, stop, { passive: true }));
+  document.querySelector("header nav").addEventListener("click", ev => {
+    const link = ev.target.closest('a[href^="#"]');
+    const target = link && document.querySelector(link.getAttribute("href"));
+    if (!target) return;
+    ev.preventDefault();
+    stop();
+    history.replaceState(null, "", link.getAttribute("href"));
+    const from = scrollY;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const to = Math.max(0, Math.min(max, from + target.getBoundingClientRect().top - 16));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return scrollTo(0, to);
+    let start;
+    const step = now => {
+      start ??= now;
+      const t = Math.min(1, (now - start) / 1200);
+      scrollTo(0, from + (to - from) * (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+  });
+})();
