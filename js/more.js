@@ -43,3 +43,5 @@ exp.onclick = () => {
 };
 $("#invoices").before(exp);
 translate();
+Object.assign(TR, { "Example request":"Örnek istek", "Design work · Invoice #12":"Tasarım işi · Fatura #12" });
+translate();
