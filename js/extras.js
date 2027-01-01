@@ -57,7 +57,7 @@ async function renderInvoices() {
   list.replaceChildren(...(items.length ? [] : [el("li", tr("No invoices yet."))]));
   for (const i of items) {
     const late = i.due && new Date(i.due + "T23:59:59") < new Date();
-    const state = el("b", tr(!i.amount ? "Unknown" : late ? "Overdue" : "Waiting"));
+    const state = el("b", tr(!i.amount || !i.id ? "Unknown" : late ? "Overdue" : "Waiting"));
     const open = el("a", tr("Open")); open.href = i.href;
     const li = el("li"); li.append((i.amount || "?") + " USDC " + (i.memo || "") + " · ", state, " · ", open); list.append(li);
     if (!i.amount || !i.id || !ethers.isAddress(INVOICE_CONTRACT)) continue;

@@ -42,6 +42,11 @@ exp.onclick = () => {
   document.body.append(a); a.click(); a.remove();
 };
 $("#invoices").before(exp);
+Object.assign(TR,{"Paid (confirmed by the invoice contract).":"Ödendi (fatura kontratı onayladı).","Unverified: a transfer with a similar amount was found. It does not prove this request was paid.":"Doğrulanmadı: benzer tutarda bir transfer bulundu. Bu isteğin ödendiğini kanıtlamaz.",
+ "This transaction failed. No payment was made.":"Bu işlem başarısız. Ödeme yapılmadı.","Verified invoice payment.":"Doğrulanmış fatura ödemesi.","Plain USDC transfer. Not a verified invoice payment.":"Düz USDC transferi. Doğrulanmış fatura ödemesi değil.","Warning: this transaction does not match the invoice in the link.":"Uyarı: bu işlem linkteki faturayla eşleşmiyor.","Waiting for confirmation…":"Onay bekleniyor…",
+ "USDC Approval":"USDC izni","Burn Transaction Submitted":"Yakma işlemi gönderildi","Circle Attestation Pending":"Circle onayı bekleniyor","Attestation Ready":"Onay hazır","Destination Transaction Submitted":"Hedef işlem gönderildi","USDC Received on Arc":"USDC Arc'a ulaştı",
+ "Status:":"Durum:","Completed":"Tamamlandı","Failed":"Başarısız","Pending":"Bekliyor","Source transaction:":"Kaynak işlem:","Arc transaction:":"Arc işlemi:","Circle API is unreachable. Retrying…":"Circle API'ye ulaşılamıyor. Tekrar deneniyor…","Waiting for Circle attestation… you can return later and finish this transfer.":"Circle onayı bekleniyor… sonra dönüp transferi tamamlayabilirsin.","Checking the Arc transaction…":"Arc işlemi kontrol ediliyor…"});
+new MutationObserver(translate).observe($("#ctrack"),{childList:true});
 translate();
 Object.assign(TR, { "Example request":"Örnek istek", "Design work · Invoice #12":"Tasarım işi · Fatura #12" });
 translate();

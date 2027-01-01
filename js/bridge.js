@@ -8,6 +8,37 @@ const cs=t=>$("#cstat").textContent=t;
 let pending;try{pending=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const save=v=>{pending=v;try{v?localStorage.setItem(KEY,JSON.stringify(v)):localStorage.removeItem(KEY)}catch(e){}$("#cres").hidden=!v};
 save(pending);
+const STEPS=["USDC Approval","Burn Transaction Submitted","Circle Attestation Pending","Attestation Ready","Destination Transaction Submitted","USDC Received on Arc"];
+const LAST=KEY+"-last";
+let job=pending;if(!job){try{job=JSON.parse(localStorage.getItem(LAST))}catch(e){}}
+const srcOf=j=>SRC[j.domain===0?"eth":"base"];
+function track(patch){
+  job={...job,...patch};
+  try{localStorage.setItem(LAST,JSON.stringify(job))}catch(e){}
+  if(pending&&job.hash)save({...job});
+  render();
+}
+function render(){
+  const box=$("#ctrack");box.replaceChildren();
+  if(!job)return;
+  const line=(...c)=>{const li=document.createElement("li");li.append(...c);box.append(li)};
+  const link=(base,h)=>{const a=document.createElement("a");a.href=base+"/tx/"+h;a.target="_blank";a.rel="noopener";a.textContent=h.slice(0,10)+"…"+h.slice(-6);return a};
+  const state=job.state||"pending",step=job.step??2,src=srcOf(job);
+  line("Status:"," ",state==="done"?"Completed":state==="failed"?"Failed":"Pending");
+  line(src.chainName+" → "+NET.chainName);
+  STEPS.forEach((name,i)=>line(state==="done"||i<step?"✓ ":i>step?"○ ":state==="failed"?"✗ ":"● ",name));
+  if(job.hash)line("Source transaction:"," ",link(src.blockExplorerUrls[0],job.hash));
+  if(job.mint)line("Arc transaction:"," ",link(NET.blockExplorerUrls[0],job.mint));
+}
+render();
+const confirmTx=async(tx,key)=>{
+  try{await tx.wait()}
+  catch(e){
+    if(e.code!=="TRANSACTION_REPLACED"||e.cancelled||e.receipt.status!==1)throw e;
+    track({[key]:e.receipt.hash});
+  }
+};
+function done(text){track({step:5,state:"done"});save(null);cs(text)}
 $("#cto").value=params.get("to")||"";$("#camt").value=params.get("amount")||"";
 async function switchTo(n){
   try{await ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:n.chainId}]})}
@@ -21,28 +52,43 @@ async function switchTo(n){
 }
 async function finish(){
   const {hash,domain}=pending;
+  track({...pending,state:"pending",step:Math.max(2,pending.step??2)});
+  // a destination transaction may already be on its way
+  if(job.mint){
+    cs("Checking the Arc transaction…");
+    const r=await rpc.getTransactionReceipt(job.mint);
+    if(r?.status===1)return done("USDC arrived on Arc.");
+    if(!r)throw new Error("The Arc transaction is still pending. Try again later.");
+    track({mint:null,step:3});
+  }
   let msg;
   for(let i=0;i<360&&!msg;i++){
-    cs("Waiting for Circle attestation… you can return later and finish this transfer. Burn: "+hash);
+    let text="Waiting for Circle attestation… you can return later and finish this transfer.";
     try{
-      const j=await(await fetch(IRIS+"/messages/"+domain+"?transactionHash="+hash)).json();
+      const res=await fetch(IRIS+"/messages/"+domain+"?transactionHash="+hash);
+      if(!res.ok&&res.status!==404)throw new Error();
+      const j=res.ok?await res.json():{};
       const m=j.messages?.[0];if(m?.status==="complete")msg=m;
-    }catch(e){}
+    }catch(e){text="Circle API is unreachable. Retrying…"}
+    cs(text);
     if(!msg)await new Promise(r=>setTimeout(r,5000));
   }
   if(!msg)throw new Error("Not ready yet. Press Finish pending transfer later.");
+  track({step:3});
   const signer=await switchTo(NET);
   cs("Confirm the final step on Arc.");
   const t=new ethers.Contract(TRANSMITTER,["function receiveMessage(bytes,bytes) returns (bool)"],signer);
   let tx;
   try{tx=await t.receiveMessage(msg.message,msg.attestation)}
   catch(e){
-    if(/nonce already used/i.test(e.reason||e.shortMessage||e.message)){save(null);cs("This transfer was already completed on Arc.");return}
+    if(/nonce already used/i.test(e.reason||e.shortMessage||e.message))return done("This transfer was already completed on Arc.");
     throw e;
   }
-  await tx.wait();
-  save(null);
-  $("#cstat").replaceChildren("USDC arrived on Arc. ",receiptLink(tx.hash,"Open receipt"));
+  track({mint:tx.hash,step:4});
+  try{await confirmTx(tx,"mint")}
+  catch(e){if(e.code==="CALL_EXCEPTION")track({mint:null,step:3});throw e}
+  done("USDC arrived on Arc.");
+  $("#cstat").append(" ",receiptLink(job.mint,"Open receipt"));
 }
 async function run(job){
   $("#cgo").disabled=$("#cres").disabled=true;
@@ -66,13 +112,18 @@ $("#cctp").onsubmit=ev=>{
     const signer=await switchTo(src);
     const usdc=new ethers.Contract(src.usdc,["function approve(address,uint256) returns (bool)","function balanceOf(address) view returns (uint256)"],signer);
     if(await usdc.balanceOf(account)<value)throw new Error("Not enough USDC on "+src.chainName+".");
+    job={domain:src.domain};track({step:0,state:"pending"});
     cs("Step 1 of 3: approve USDC.");
-    await(await usdc.approve(MESSENGER,value)).wait();
+    try{await(await usdc.approve(MESSENGER,value)).wait()}catch(e){track({state:"failed"});throw e}
+    track({step:1});
     cs("Step 2 of 3: confirm the transfer.");
     const messenger=new ethers.Contract(MESSENGER,["function depositForBurn(uint256,uint32,bytes32,address,bytes32,uint256,uint32)"],signer);
-    const tx=await messenger.depositForBurn(value,26,ethers.zeroPadValue(to,32),src.usdc,ethers.ZeroHash,maxFee,1000);
+    let tx;
+    try{tx=await messenger.depositForBurn(value,26,ethers.zeroPadValue(to,32),src.usdc,ethers.ZeroHash,maxFee,1000)}catch(e){track({state:"failed"});throw e}
     save({hash:tx.hash,domain:src.domain});
-    try{await tx.wait()}catch(e){if(e.code==="CALL_EXCEPTION")save(null);throw e}
+    track({hash:tx.hash,step:1});
+    try{await confirmTx(tx,"hash")}catch(e){if(e.code==="CALL_EXCEPTION"){track({state:"failed"});save(null)}throw e}
+    track({step:2});
     await finish();
   });
 };

@@ -15,6 +15,8 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - Transaction history
 - English and Turkish (main interface; some messages stay in English)
 - Night mode
+- [Checkout button](docs/checkout.md) for other websites ([demo](https://payonarc.vercel.app/checkout-demo.html))
+- Step-by-step CCTP transfer tracker
 - No accounts, no backend, non-custodial
 
 ## Status

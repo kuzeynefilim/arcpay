@@ -16,17 +16,29 @@ $("#link").onclick=async()=>{
 };
 function receiptLink(hash,text){const a=document.createElement("a");a.href="?tx="+hash;a.textContent=text;return a}
 async function receipt(hash){
-  $("#istatus").textContent="Checking on-chain…";
+  const out=$("#istatus");out.textContent="Checking on-chain…";
   try{
     const r=await rpc.getTransactionReceipt(hash);
-    if(!r){$("#istatus").textContent="Transaction not found yet.";return}
-    const logs=r.status===1?r.logs.filter(l=>l.address.toLowerCase()===USDC&&iface.parseLog(l)):[];
-    if(!logs.length){$("#istatus").textContent="No successful USDC transfer in this transaction.";return}
-    const t=iface.parseLog(logs[0]).args,blk=await rpc.getBlock(r.blockNumber);
+    if(!r){out.textContent="Transaction not found yet.";return}
+    if(r.status!==1){out.textContent="This transaction failed. No payment was made.";return}
+    const parse=(i,l)=>{try{return i.parseLog(l)}catch(e){return null}};
+    const moves=r.logs.filter(l=>l.address.toLowerCase()===USDC).map(l=>parse(iface,l)).filter(p=>p?.name==="Transfer").map(p=>p.args);
+    const inv=new ethers.Interface(INVOICE_ABI);
+    const ev=r.logs.filter(l=>l.address.toLowerCase()===INVOICE_CONTRACT.toLowerCase()).map(l=>parse(inv,l)).find(p=>p?.name==="InvoicePaid")?.args;
+    // an invoice payment must come with the matching USDC transfer
+    const t=ev?moves.find(m=>m.from===ev.payer&&m.to===ev.recipient&&m.value===ev.amount):moves[0];
+    if(!t){out.textContent="No successful USDC transfer in this transaction.";return}
+    const blk=await rpc.getBlock(r.blockNumber);
     $("#ibody").textContent=ethers.formatUnits(t.value,6)+" USDC from "+t.from+" to "+t.to+" · "+new Date(blk.timestamp*1000).toLocaleString();
+    let label=ev?"Verified invoice payment.":"Plain USDC transfer. Not a verified invoice payment.";
+    const id=params.get("id");
+    if(id){
+      const ok=ev&&ev.id===ethers.id(id)&&ev.recipient.toLowerCase()===(params.get("to")||"").toLowerCase()&&ethers.formatUnits(ev.amount,6)===ethers.formatUnits(ethers.parseUnits(params.get("amount")||"0",6),6);
+      label=ok?"Verified invoice payment.":"Warning: this transaction does not match the invoice in the link.";
+    }
     const a=document.createElement("a");a.href=NET.blockExplorerUrls[0]+"/tx/"+hash;a.target="_blank";a.rel="noopener";a.textContent="Verified on Arc Testnet: view on explorer";
-    $("#istatus").replaceChildren(a);
-  }catch(e){$("#istatus").textContent="Could not read the chain. Try again."}
+    out.replaceChildren(label," ",a);
+  }catch(e){out.textContent="Could not read the chain. Try again."}
 }
 async function status(){
   const to=params.get("to"),amt=params.get("amount"),from=Number(params.get("b"));
@@ -38,18 +50,18 @@ async function status(){
     for(let i=0;i<20&&start<=last;i++,start+=10000){
       const logs=await rpc.getLogs({address:USDC,topics,fromBlock:start,toBlock:Math.min(start+9999,last)});
       const hit=logs.find(l=>{const v=iface.parseLog(l).args.value;return v<=value&&v>=value-value/1000n});
-      if(hit){out.replaceChildren("Paid: a matching transfer was found. ",receiptLink(hit.transactionHash,"Open receipt"));return}
+      if(hit){out.replaceChildren("Unverified: a transfer with a similar amount was found. It does not prove this request was paid."," ",receiptLink(hit.transactionHash,"Open receipt"));return}
     }
     out.textContent=start<=last?"Request is too old to check here. Use the explorer.":"No matching payment yet.";
   }catch(e){out.textContent="Could not check right now. Try again."}
 }
 if(params.get("tx")){
   $("#invoice").hidden=false;$("#icheck").hidden=true;$("#ititle").textContent="Payment receipt";
-  receipt(params.get("tx"));
+  setTimeout(()=>receipt(params.get("tx")));
 }else if(ethers.isAddress(params.get("to")||"")){
   $("#invoice").hidden=false;$("#ititle").textContent="Payment request";
-  const amt=params.get("amount"),m=params.get("memo");
-  $("#ibody").textContent=(amt?amt+" USDC":"USDC")+" to "+params.get("to")+(m?" · Note: "+m:"");
+  const amt=params.get("amount"),m=params.get("memo"),shop=params.get("merchant");
+  $("#ibody").textContent=(amt?amt+" USDC":"USDC")+" to "+params.get("to")+(m?" · Note: "+m:"")+(shop?" · Merchant (unverified): "+shop:"");
   $("#icheck").hidden=!(amt&&Number(params.get("b"))>0);
   $("#icheck").onclick=status;
 }

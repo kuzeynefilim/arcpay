@@ -160,3 +160,4 @@ nav a,.tabs button,#theme,#lang,.connect{transition:background-color .2s ease,co
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media(prefers-reduced-motion:reduce){.brand::before,#app>*{animation:none!important}html{scroll-behavior:auto!important}}
 html{scroll-behavior:auto!important}
+#invoice:not([hidden])~#hero .preview{display:none}

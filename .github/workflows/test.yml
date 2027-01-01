@@ -16,5 +16,5 @@ jobs:
       - run: npm ci
       - run: pip install -r requirements.txt
       - run: npm run compile
-      - run: for f in js/*.js; do node --check "$f"; done
+      - run: for f in checkout.js js/*.js; do node --check "$f"; done
       - run: npm test
