@@ -17,6 +17,7 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - Night mode
 - [Checkout button](docs/checkout.md) for other websites ([demo](https://payonarc.vercel.app/checkout-demo.html))
 - Step-by-step CCTP transfer tracker
+- Checkout success callback and [developer page](https://payonarc.vercel.app/developers.html)
 - No accounts, no backend, non-custodial
 
 ## Status

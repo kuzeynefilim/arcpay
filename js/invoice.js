@@ -18,10 +18,34 @@ if (!params.get("tx") && ethers.isAddress(INVOICE_CONTRACT) && params.get("id") 
       if (hit) return hit.transactionHash;
     }
   };
+  // Tell the shop only after the InvoicePaid event of this exact invoice is read from Arc.
+  const notify = async (hash, alreadyPaid) => {
+    const r = await rpc.getTransactionReceipt(hash);
+    const [id, to, value] = args();
+    const verified = r?.status === 1 && r.logs.some(l => {
+      if (l.address.toLowerCase() !== INVOICE_CONTRACT.toLowerCase()) return false;
+      const e = read.interface.parseLog(l);
+      return e?.name === "InvoicePaid" && e.args.id === id && e.args.recipient.toLowerCase() === to.toLowerCase() && e.args.amount === value;
+    });
+    if (!verified) return false;
+    const data = { type: "arcpay:success", invoice: params.get("id"), txHash: hash, alreadyPaid };
+    const origin = params.get("origin");
+    if (window.opener && origin) try { window.opener.postMessage(data, origin); } catch (e) {}
+    let back;
+    try { back = new URL(params.get("success")); } catch (e) {}
+    if (back?.protocol === "https:" && !$("#shop")) {
+      back.searchParams.set("invoice", data.invoice);
+      back.searchParams.set("tx", hash);
+      const a = document.createElement("a");
+      a.id = "shop"; a.href = back.href; a.textContent = "Return to " + back.host;
+      $("#invoice").append(document.createElement("br"), a);
+    }
+    return true;
+  };
   const showPaid = async () => {
     out.textContent = "Paid (confirmed by the invoice contract).";
     btn.hidden = true;
-    try { const hash = await findPayment(); if (hash) out.append(" ", link(hash, "Open receipt")); } catch (e) {}
+    try { const hash = await findPayment(); if (hash) { out.append(" ", link(hash, "Open receipt")); await notify(hash, true); } } catch (e) {}
   };
   const btn = document.createElement("button");
   btn.type = "button";
@@ -41,6 +65,7 @@ if (!params.get("tx") && ethers.isAddress(INVOICE_CONTRACT) && params.get("id") 
     if (!account) await connect();
     if (!account) return;
     btn.disabled = true;
+    let sent;
     try {
       if (await isPaid()) { await showPaid(); return; }
       await onArc();
@@ -54,8 +79,8 @@ if (!params.get("tx") && ethers.isAddress(INVOICE_CONTRACT) && params.get("id") 
       }
       out.textContent = "Step 2 of 2: confirm the payment.";
       const tx = await new ethers.Contract(INVOICE_CONTRACT, INVOICE_ABI, signer).pay(...args());
-      out.textContent = "Waiting for confirmation…";
-      let hash = tx.hash;
+      out.textContent = "Transaction submitted. Waiting for blockchain confirmation…";
+      let hash = sent = tx.hash;
       try { await tx.wait(); }
       catch (e) {
         // a sped-up transaction replaces the original one
@@ -63,9 +88,11 @@ if (!params.get("tx") && ethers.isAddress(INVOICE_CONTRACT) && params.get("id") 
         hash = e.receipt.hash;
       }
       btn.hidden = true;
-      out.replaceChildren("Invoice paid.", " ", link(hash, "Open receipt"));
+      if (await notify(hash, false)) out.replaceChildren("Payment verified.", " ", link(hash, "Open receipt"));
+      else out.replaceChildren("Submitted, but not verified yet. Use Check payment status.", " ", link(hash, "Open receipt"));
     } catch (e) {
-      out.textContent = e.code === 4001 || e.code === "ACTION_REJECTED" ? "Request cancelled in wallet." : e.info?.error?.message || e.error?.message || e.shortMessage || e.message;
+      if (sent && e.code !== "CALL_EXCEPTION") { btn.hidden = true; out.textContent = "Submitted, but not verified yet. Use Check payment status."; }
+      else out.textContent = errText(e);
     } finally { btn.disabled = false; }
   };
 }

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ArcPay Developers</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2211%22%20fill%3D%22%2314161c%22/%3E%3Cpath%20d%3D%22M13%2030V11h8.5a7%207%200%200%201%200%2014H18%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2230%22%20r%3D%223.2%22%20fill%3D%22%235b7cff%22/%3E%3C/svg%3E"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=Sora:wght@700;800&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css"></head>
+<body><main><p><a href="./">← ArcPay</a></p>
+<section class="card band"><h2 data-tr="Hızlı başlangıç">Quick start</h2><p data-tr="Arc Testnet'te USDC ödeme düğmesi ekle. Sunucu veya üyelik gerekmez.">Add a USDC payment button on Arc Testnet. No backend or account.</p><pre style="overflow-x:auto;text-align:left"><code>&lt;a data-arcpay data-to="0xYourWallet" data-amount="5" data-invoice="order-1">Pay with ArcPay&lt;/a>
+&lt;script src="https://payonarc.vercel.app/checkout.js">&lt;/script></code></pre></section>
+<section class="card band"><h2 data-tr="JavaScript ile Checkout">Checkout with JavaScript</h2><pre style="overflow-x:auto;text-align:left"><code>ArcPay.button(document.getElementById("pay"), {
+  to: "0xYourWallet", amount: "5", invoice: "order-1",
+  onSuccess: ({ invoice, txHash, alreadyPaid }) => { /* update your page */ },
+  successUrl: "https://shop.example/thanks" // optional
+});</code></pre><p data-tr="onSuccess, InvoicePaid olayı Arc'ta doğrulanınca çalışır. Ödeme sayfasının yeni sekmede açılması gerekir; tarayıcı engellerse alıcı aynı sekmede devam eder ve dönüş linki görür.">onSuccess runs after the InvoicePaid event is confirmed on Arc. It needs the payment page to open in a new tab; if the browser blocks that, the buyer continues in the same tab and gets a return link instead.</p><p data-tr="HTML düğmelerinde: data-events ekleyip arcpay:success olayını dinle ya da yönlendirme için data-success-url kullan.">HTML buttons: add data-events and listen for the arcpay:success event, or data-success-url to redirect.</p></section>
+<section class="card band"><h2 data-tr="Ödemeyi doğrulama">Verify payments</h2><p data-tr="Tarayıcı geri çağrısı sunucu tarafı kanıt değildir. Teslimattan önce kontratı kendi değerlerinle oku.">A browser callback is not server-side proof. Before delivering goods, read the contract with your own values.</p><pre style="overflow-x:auto;text-align:left"><code>const c = new ethers.Contract("0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2", [
+  "function key(bytes32,address,uint256) pure returns (bytes32)",
+  "function paid(bytes32) view returns (bool)"],
+  new ethers.JsonRpcProvider("https://rpc.testnet.arc.io"));
+const paid = await c.paid(await c.key(ethers.id("order-1"),
+  "0xYourWallet", ethers.parseUnits("5", 6)));</code></pre></section>
+<section class="card band"><h2 data-tr="Kontrat ve test ağı">Contract and testnet</h2><pre style="overflow-x:auto;text-align:left"><code>Chain ID   5042002
+RPC        https://rpc.testnet.arc.io
+Explorer   https://explorer.testnet.arc.io
+USDC       0x3600000000000000000000000000000000000000
+Invoices   0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2
+Faucet     https://faucet.circle.com</code></pre><p data-tr="Kontrat denetlenmemiştir.">The contract is not audited.</p></section>
+<section class="card band"><h2 data-tr="Sorun giderme">Troubleshooting</h2><p data-tr="Yanlış ağ: cüzdanı Arc Testnet'e geçir.">Wrong network: switch the wallet to Arc Testnet.</p><p data-tr="Yetersiz USDC: faucet'ten test USDC al; işlem ücreti de USDC'dir.">Not enough USDC: get test USDC from the faucet; gas is also paid in USDC.</p><p data-tr="Zaten ödenmiş: her sipariş için yeni fatura numarası kullan.">Already paid: use a new invoice ID for every order.</p><p data-tr="Ağ servisine ulaşılamıyor: tekrar ödemeden önce ödeme durumunu kontrol et.">Network service unavailable: check the payment status before paying again.</p></section>
+</main><script src="js/theme.js"></script>
+<script>try{if(JSON.parse(localStorage.getItem("arcpay-lang"))==="tr"){document.documentElement.lang="tr";document.querySelectorAll("[data-tr]").forEach(e=>e.textContent=e.dataset.tr)}}catch(e){}</script></body></html>

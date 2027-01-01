@@ -45,4 +45,5 @@ const c = new ethers.Contract("0xaf75Be7406B38BEA32eADB0d068F2FFaA0C94Fc2", [
   "function paid(bytes32) view returns (bool)"], provider);
 const paid = await c.paid(await c.key(ethers.id("order-1042"), "0xYourWallet", ethers.parseUnits("12.50", 6)));
 ```
-There are no webhooks or callbacks yet.
+## Success callback
+Pass `onSuccess` (JavaScript) or `data-events` and listen for `arcpay:success`. Both return `invoice`, `txHash` and `alreadyPaid`. `successUrl` must be https. It is a browser signal, not server-side proof. There are no webhooks.

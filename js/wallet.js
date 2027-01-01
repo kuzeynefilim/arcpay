@@ -33,7 +33,15 @@ function show(a){
   document.querySelector("header .connect").textContent=account?account.slice(0,6)+"…"+account.slice(-4):"Connect Wallet";
   if(account){$("#me").textContent=account;$("#history").href=NET.blockExplorerUrls[0]+"/address/"+account}
 }
-const fail=e=>say(e.code===4001||e.code==="ACTION_REJECTED"?"Request cancelled in wallet.":e.info?.error?.message||e.error?.message||e.shortMessage||e.message);
+function errText(e){
+  const code=e.info?.error?.code??e.error?.code??e.code, msg=e.info?.error?.message||e.error?.message||e.shortMessage||e.message||"";
+  if(code===4001||e.code==="ACTION_REJECTED")return "Request cancelled in wallet.";
+  if(code===4900||code===4901)return "Wallet disconnected. Reconnect and try again.";
+  if(["NETWORK_ERROR","SERVER_ERROR","TIMEOUT"].includes(e.code)||/failed to fetch|load failed|networkerror/i.test(msg))return "The network service is unavailable. Try again.";
+  if(e.code==="CALL_EXCEPTION")return "Transaction failed.";
+  return msg;
+}
+const fail=e=>say(errText(e));
 
 async function connect(){
   if(!window.ethereum){
@@ -55,11 +63,13 @@ $("#send").onsubmit=async ev=>{
   if(!ethers.isAddress(to)||to===ethers.ZeroAddress)return say("Enter a valid recipient address.");
   if(!/^\d+(\.\d{1,6})?$/.test(amt)||!(+amt>0))return say("Enter an amount above 0, with up to 6 decimals.");
   $("#pay").disabled=true;
+  let sent;
   try{
     await onArc();
-    say("Confirm the payment in your wallet.");
+    say("Awaiting wallet approval…");
     const tx=await(await token(true)).transfer(to,ethers.parseUnits(amt,6));
-    say("Sending…");
+    sent=tx.hash;
+    say("Transaction submitted. Waiting for blockchain confirmation…");
     await tx.wait();
     say("Sent "+amt+" USDC. ");
     const a=document.createElement("a");a.href=NET.blockExplorerUrls[0]+"/tx/"+tx.hash;a.target="_blank";a.textContent="View transaction";
@@ -67,11 +77,15 @@ $("#send").onsubmit=async ev=>{
     $("#msg").append(rc," · ");
     $("#msg").append(a);
     $("#amt").value="";await refresh();
-  }catch(e){fail(e)}
+  }catch(e){
+    // once submitted, an unreachable network does not mean it failed: do not invite a second send
+    if(sent&&e.code!=="CALL_EXCEPTION"){say("Submitted, but not confirmed yet. Check History before sending again.");$("#amt").value=""}
+    else fail(e)
+  }
   finally{$("#pay").disabled=false}
 };
 const copy=t=>navigator.clipboard.writeText(t).then(()=>say("Copied."),()=>say(t));
 $("#copy").onclick=()=>copy(account);
-window.ethereum?.on?.("accountsChanged",([a])=>{show(a);if(a)refresh().catch(fail)});
+window.ethereum?.on?.("accountsChanged",([a])=>{show(a);if(a)refresh().catch(fail);else say("Wallet disconnected. Reconnect and try again.")});
 window.ethereum?.on?.("chainChanged",()=>{if(account)$("#bal").textContent="Press Refresh"});
 $("#msg").onclick=e=>{if(e.target.tagName!=="A")say("")};
