@@ -1,7 +1,8 @@
 import json, os, re
 from web3 import Web3, EthereumTesterProvider
 from playwright.sync_api import sync_playwright
-ROOT="/mnt/user-data/outputs/repo"; os.chdir(ROOT)
+# Needs: npm run compile, playwright, and ethers.umd.min.js / qrcode.min.js in $VENDOR
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 w3=Web3(EthereumTesterProvider()); A,M=w3.eth.accounts[0],w3.eth.accounts[1]; w3.eth.default_account=A
 B=json.load(open("build/all.json"))
 def dep(n,*a):
