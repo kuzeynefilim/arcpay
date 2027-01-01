@@ -1,0 +1,31 @@
+// Live examples on the home card. Each click opens a fresh, payable testnet invoice.
+(() => {
+  const card = document.querySelector(".preview");
+  if (!card) return;
+  const TO = "0x318Ec71B640E88bcAa1bcD3b25cDd6851Da8297C";
+  const examples = [["Design", "1", "Design work"], ["Coffee", "0.5", "Coffee order"], ["Freelance", "2", "Freelance task"]];
+  Object.assign(TR, { "Live demo":"Canlı demo", "Design":"Tasarım", "Coffee":"Kahve", "Freelance":"Serbest iş", "Design work":"Tasarım işi", "Coffee order":"Kahve siparişi", "Freelance task":"Serbest çalışma", "Try the demo":"Demoyu dene", "Pays real test USDC to the ArcPay demo wallet.":"ArcPay demo cüzdanına gerçek test USDC gönderir." });
+  const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
+  const picks = make("div"); picks.className = "picks";
+  const amount = make("strong"), memo = make("p"), tag = make("span", "Arc Testnet"), go = make("a", "Try the demo"), note = make("p", "Pays real test USDC to the ArcPay demo wallet.");
+  go.className = "go";
+  let current = 0;
+  const select = i => {
+    current = i;
+    const [, value, text] = examples[i];
+    amount.textContent = Number(value).toFixed(2) + " USDC";
+    memo.replaceChildren(text);
+    go.href = "?" + new URLSearchParams({ to: TO, amount: value, memo: text });
+    [...picks.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+    translate();
+  };
+  examples.forEach(([name], i) => { const b = make("button", name); b.type = "button"; b.onclick = () => select(i); picks.append(b); });
+  // a new invoice id for every visit, so the demo can always be paid
+  go.onclick = () => {
+    const [, value, text] = examples[current];
+    go.href = "?" + new URLSearchParams({ to: TO, amount: value, id: "demo-" + ethers.hexlify(ethers.randomBytes(6)), memo: text });
+  };
+  card.removeAttribute("aria-hidden");
+  card.replaceChildren(make("small", "Live demo"), picks, amount, memo, tag, go, note);
+  select(0);
+})();

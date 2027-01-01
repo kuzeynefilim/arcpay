@@ -161,3 +161,11 @@ nav a,.tabs button,#theme,#lang,.connect{transition:background-color .2s ease,co
 @media(prefers-reduced-motion:reduce){.brand::before,#app>*{animation:none!important}html{scroll-behavior:auto!important}}
 html{scroll-behavior:auto!important}
 #invoice:not([hidden])~#hero .preview{display:none}
+
+/* Live demo card */
+.preview .picks{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.preview .picks button{padding:6px 14px;font-size:.85rem;background:none;border:1px solid var(--line);color:var(--soft)}
+.preview .picks button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.preview .go{display:block;text-align:center;margin-top:16px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px;font-weight:600;text-decoration:none}
+.preview .go+p{font-size:.8rem;margin-top:10px;text-align:center}
+#hero .preview .picks button{width:auto;flex:1;margin:0}

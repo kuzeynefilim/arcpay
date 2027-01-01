@@ -51,6 +51,7 @@ Open http://localhost:8000. No build step.
 | `js/extras.js` | Invoices, history, language |
 | `js/tabs.js` | Tabs and Turkish text |
 | `js/more.js` | Due dates, sharing, CSV |
+| `js/demo.js` | Live demo card |
 | `docs/` | How it works |
 
 ## Docs
