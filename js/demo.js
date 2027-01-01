@@ -2,7 +2,7 @@
 (() => {
   const card = document.querySelector(".preview");
   if (!card) return;
-  const TO = "0x318Ec71B640E88bcAa1bcD3b25cDd6851Da8297C";
+  const TO = "0x5Dc7FfA43fEAfd267755FE5711DD00506d425cE6";
   const examples = [["Design", "1", "Design work"], ["Coffee", "0.5", "Coffee order"], ["Freelance", "2", "Freelance task"]];
   Object.assign(TR, { "Live demo":"Canlı demo", "Design":"Tasarım", "Coffee":"Kahve", "Freelance":"Serbest iş", "Design work":"Tasarım işi", "Coffee order":"Kahve siparişi", "Freelance task":"Serbest çalışma", "Try the demo":"Demoyu dene", "Pays real test USDC to the ArcPay demo wallet.":"ArcPay demo cüzdanına gerçek test USDC gönderir." });
   const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
