@@ -34,7 +34,7 @@
     if (!target) return;
     ev.preventDefault();
     stop();
-    history.replaceState(null, "", link.getAttribute("href"));
+    history.replaceState(null, "", location.pathname + location.search);
     const from = scrollY;
     const max = document.documentElement.scrollHeight - innerHeight;
     const to = Math.max(0, Math.min(max, from + target.getBoundingClientRect().top - 16));
@@ -48,3 +48,6 @@
     frame = requestAnimationFrame(step);
   });
 })();
+
+// Remove a section name left in the address bar by an older link.
+if (["#top", "#why", "#how", "#faq"].includes(location.hash)) history.replaceState(null, "", location.pathname + location.search);
