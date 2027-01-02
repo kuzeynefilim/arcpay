@@ -4,7 +4,7 @@ Object.assign(TR, {
   "Sub-second confirmation, fees paid in USDC":"Bir saniyeden kısa onay, ücret USDC ile",
   "Non-custodial: your wallet signs every payment":"Emanetsiz: her ödemeyi cüzdanın imzalar",
   "A simple way to request and send USDC: share a link, the payer checks the details and approves in their own wallet.":"USDC istemenin ve göndermenin basit yolu: linki paylaş, ödeyen kişi bilgileri kontrol edip kendi cüzdanında onaylasın.",
-  "Payment links":"Ödeme linkleri","No sign-up":"Üyelik yok","Your keys":"Anahtar sende","One currency":"Tek para birimi",
+  "Payment Links":"Ödeme Linkleri","No Sign-Up":"Üyelik Yok","Your Keys":"Anahtar Sende","One Currency":"Tek Para Birimi",
   "Address and amount arrive pre-filled, so there is less to copy by hand.":"Adres ve tutar hazır gelir, elle kopyalama azalır.",
   "No account or password. Connect your wallet and start.":"Hesap veya şifre yok. Cüzdanını bağla ve başla.",
   "ArcPay never holds your money. Transfers go wallet to wallet.":"ArcPay paranı tutmaz. Transfer cüzdandan cüzdana gider.",
@@ -22,7 +22,7 @@ Object.assign(TR, {
   "Built on Arc":"Arc üzerinde","ArcPay is a testnet demo that never holds your funds or asks for your seed phrase":"ArcPay, paranı tutmayan ve gizli kelimelerini istemeyen bir test ağı denemesidir",
   "Open Source:":"Açık Kaynak:","View the code on GitHub":"Kodu GitHub'da gör","An independent project, not affiliated with Circle or Arc":"Bağımsız projedir; Circle veya Arc ile bağlantısı yoktur",
   "Get test USDC":"Test USDC al","(choose Arc Testnet).":"(Arc Testnet seç).","View history":"Explorer'da gör",
-  "Send from another chain (Circle CCTP)":"Başka zincirden gönder (Circle CCTP)",
+  "Send From Another Chain (Circle CCTP)":"Başka Zincirden Gönder (Circle CCTP)",
   "USDC is burned on the source testnet and minted on Arc. You need source ETH for gas and a little USDC on Arc to confirm the final step.":"USDC kaynak test ağında yakılır, Arc'ta basılır. Gaz için kaynak ağda ETH, son onay için Arc'ta biraz USDC gerekir.",
   "From":"Kaynak ağ","Recipient on Arc":"Arc'taki alıcı","Bridge to Arc":"Arc'a taşı","Finish pending transfer":"Bekleyen transferi tamamla","Bridge":"Köprü"
 });

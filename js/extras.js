@@ -8,7 +8,7 @@ const TR = {
   "Connect Wallet":"Cüzdan Bağla","Pay anyone in USDC, instantly.":"Herkese anında USDC ile öde.",
   "Connect MetaMask or any EVM wallet to see your balance, send payments, and receive USDC.":"Bakiyeni görmek, ödeme göndermek ve almak için MetaMask veya başka bir EVM cüzdanı bağla.",
   "Testnet only. No real funds are used.":"Yalnızca test ağı. Gerçek para kullanılmaz.",
-  "Why ArcPay?":"Neden ArcPay?","How it works":"Nasıl çalışır","Questions":"Sorular",
+  "Why ArcPay?":"Neden ArcPay?","How It Works":"Nasıl Çalışır","Questions":"Sorular",
   "Send":"Gönder","Receive":"Al","Send USDC":"USDC Gönder","Refresh":"Yenile",
   "Recipient address":"Alıcı adresi","Amount (USDC)":"Tutar (USDC)","Amount to request (optional)":"İstenen tutar (isteğe bağlı)","Note (optional)":"Not (isteğe bağlı)",
   "Copy address":"Adresi kopyala","Create payment link + QR":"Ödeme linki + QR oluştur",
