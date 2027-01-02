@@ -169,3 +169,4 @@ html{scroll-behavior:auto!important}
 .preview .go{display:block;text-align:center;margin-top:16px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px;font-weight:600;text-decoration:none}
 .preview .go+p{font-size:.8rem;margin-top:10px;text-align:center}
 #hero .preview .picks button{width:auto;flex:1;margin:0}
+body.on .promo{display:none}
