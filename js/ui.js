@@ -64,11 +64,11 @@
   translate();
 })();
 
-// Soft floating background: plain shapes at the edges, no logos.
+// Background: ArcPay's own gold-rimmed coins, kept at the edges.
 (() => {
   const bg = document.createElement("div");
-  bg.className = "aura";
+  bg.className = "coins";
   bg.setAttribute("aria-hidden", "true");
-  bg.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b>";
+  bg.innerHTML = "<i><b>USDC</b></i>".repeat(6);
   document.body.prepend(bg);
 })();
