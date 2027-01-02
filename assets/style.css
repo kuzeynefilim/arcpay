@@ -204,3 +204,17 @@ header nav .lang-btn{flex:none;margin:0;padding:6px 12px;font-size:.82rem;white-
 @keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.4)}}
 .preview::before,.preview::after{will-change:transform}
 @media(prefers-reduced-motion:reduce){.preview small::before{animation:none}}
+
+/* Smooth live dot and example switcher: only transform and opacity move */
+.preview::before,.preview::after{animation:none}
+.preview small{position:relative}
+.preview small::before{animation:none!important;opacity:1;transform:none;will-change:auto}
+.preview small::after{content:"";position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#4dffa0;opacity:0;will-change:transform,opacity;animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.8}75%,100%{transform:scale(2.6);opacity:0}}
+.preview .picks{position:relative;flex-wrap:nowrap;isolation:isolate}
+#hero .preview .picks button{flex:1 1 0;min-width:0;transition:color .35s ease}
+.preview .picks::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:calc((100% - 12px)/3);border-radius:99px;background:#fff;transform:translateX(calc(var(--i,0)*(100% + 6px)));transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.preview .picks button[aria-pressed="true"]{background:transparent;border-color:transparent}
+.preview strong{animation:none}
+.preview>p:not(.go+p){min-height:1.6em}
+@media(prefers-reduced-motion:reduce){.preview small::after{animation:none}.preview .picks::before{transition:none}}
