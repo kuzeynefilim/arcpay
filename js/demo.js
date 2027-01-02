@@ -3,11 +3,11 @@
   const card = document.querySelector(".preview");
   if (!card) return;
   const TO = "0x5Dc7FfA43fEAfd267755FE5711DD00506d425cE6";
-  const examples = [["Design", "1", "Design work"], ["Coffee", "0.5", "Coffee order"], ["Freelance", "2", "Freelance task"]];
-  Object.assign(TR, { "Live demo":"Canlı demo", "Design":"Tasarım", "Coffee":"Kahve", "Freelance":"Serbest iş", "Design work":"Tasarım işi", "Coffee order":"Kahve siparişi", "Freelance task":"Serbest çalışma", "Try the demo":"Demoyu dene", "Pays real test USDC to the ArcPay demo wallet.":"ArcPay demo cüzdanına gerçek test USDC gönderir." });
+  const examples = [["Design", "1", "Design Work"], ["Coffee", "0.5", "Coffee Order"], ["Freelance", "2", "Freelance Task"]];
+  Object.assign(TR, { "Live demo":"Canlı demo", "Design":"Tasarım", "Coffee":"Kahve", "Freelance":"Serbest iş", "Design Work":"Tasarım İşi", "Coffee Order":"Kahve Siparişi", "Freelance Task":"Serbest Çalışma", "Try The Demo":"Demoyu Dene", "Pays real test USDC to the ArcPay demo wallet.":"ArcPay demo cüzdanına gerçek test USDC gönderir." });
   const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
   const picks = make("div"); picks.className = "picks";
-  const amount = make("strong"), memo = make("p"), tag = make("span", "Arc Testnet"), go = make("a", "Try the demo"), note = make("p", "Pays real test USDC to the ArcPay demo wallet.");
+  const amount = make("strong"), memo = make("p"), tag = make("span", "Arc Testnet"), go = make("a", "Try The Demo"), note = make("p", "Pays real test USDC to the ArcPay demo wallet.");
   go.className = "go";
   let current = 0;
   const select = i => {
@@ -17,7 +17,7 @@
     memo.replaceChildren(text);
     go.href = "?" + new URLSearchParams({ to: TO, amount: value, memo: text });
     [...picks.children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
-    translate();
+    translate(memo);
   };
   examples.forEach(([name], i) => { const b = make("button", name); b.type = "button"; b.onclick = () => select(i); picks.append(b); });
   // a new invoice id for every visit, so the demo can always be paid
@@ -28,4 +28,5 @@
   card.removeAttribute("aria-hidden");
   card.replaceChildren(make("small", "Live demo"), picks, amount, memo, tag, go, note);
   select(0);
+  translate(card);
 })();

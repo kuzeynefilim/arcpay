@@ -200,3 +200,7 @@ header nav .lang-btn{flex:none;margin:0;padding:6px 12px;font-size:.82rem;white-
 .cta a{padding:12px 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
 .cta a:first-child{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 @media(prefers-reduced-motion:reduce){.preview::before,.preview::after,.preview small::before{animation:none}}
+.preview small::before{will-change:transform,opacity;transform:translateZ(0);animation:pulse-dot 1.4s linear infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.4)}}
+.preview::before,.preview::after{will-change:transform}
+@media(prefers-reduced-motion:reduce){.preview small::before{animation:none}}

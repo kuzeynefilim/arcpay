@@ -27,8 +27,8 @@ const LANGS = {};
 const look = k => { if (lang !== "tr") return LANGS[lang]?.[k]; if (Object.hasOwn(TR, k)) return TR[k]; for (const [re, f] of RULES) { const m = k.match(re); if (m) return f(m); } };
 const tr = t => (lang !== "en" && look(t)) || t;
 const originals = new Map();
-function translate() {
-  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+function translate(root) {
+  const walk = document.createTreeWalker(root instanceof Element ? root : document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     if (n.parentElement.closest("script,#msg")) continue;
     const rec = originals.get(n);
