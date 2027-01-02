@@ -81,7 +81,7 @@ with sync_playwright() as p:
         g.fill("#cto",M); g.fill("#camt","2"); g.click("#cgo"); ok("bridge completes",wait(g,"#ctrack","Completed"))
         ok("bridge shows both hashes",g.locator("#ctrack a").count()==2)
         g.reload(); g.wait_for_selector("#app:not([hidden])"); ok("tracker survives reload",wait(g,"#ctrack","Completed"))
-        g.click("#lang"); ok("Turkish tracker",wait(g,"#ctrack","Tamamlandı"))
+        g.select_option("#lang","tr"); ok("Turkish tracker",wait(g,"#ctrack","Tamamlandı"))
         ok("no horizontal overflow",g.evaluate("document.documentElement.scrollWidth")<=w)
         g.set_viewport_size({"width":1280,"height":800}); ok("desktop no overflow",g.evaluate("document.documentElement.scrollWidth")<=1280)
         print("page errors:",errs)

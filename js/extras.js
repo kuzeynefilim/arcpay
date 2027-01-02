@@ -23,26 +23,33 @@ const TR = {
 };
 let lang = store.get("arcpay-lang", "en");
 const RULES = [];
-const look = k => { if (Object.hasOwn(TR, k)) return TR[k]; for (const [re, f] of RULES) { const m = k.match(re); if (m) return f(m); } };
-const tr = t => (lang === "tr" && look(t)) || t;
+const LANGS = {};
+const look = k => { if (lang !== "tr") return LANGS[lang]?.[k]; if (Object.hasOwn(TR, k)) return TR[k]; for (const [re, f] of RULES) { const m = k.match(re); if (m) return f(m); } };
+const tr = t => (lang !== "en" && look(t)) || t;
 const originals = new Map();
 function translate() {
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     if (n.parentElement.closest("script,#msg")) continue;
-    const known = originals.get(n);
-    const en = known && (n.nodeValue === known || n.nodeValue === tr(known) || n.nodeValue === known.replace(known.trim(), look(known.trim()))) ? known : n.nodeValue;
-    const found = look(en.trim());
-    if (!found) continue;
-    originals.set(n, en);
-    n.nodeValue = lang === "tr" ? en.replace(en.trim(), found) : en;
+    const rec = originals.get(n);
+    const en = rec && n.nodeValue === rec.out ? rec.en : n.nodeValue;
+    const key = en.trim();
+    const found = lang !== "en" && key && look(key);
+    const out = found ? en.replace(key, found) : en;
+    if (!found && !rec) continue;
+    originals.set(n, { en, out });
+    if (n.nodeValue !== out) n.nodeValue = out;
   }
   document.documentElement.lang = lang;
-  $("#lang").textContent = lang === "tr" ? "EN" : "TR";
+  $("#lang").value = lang;
 }
 const el = (tag, text, cls) => { const e = document.createElement(tag); e.textContent = text || ""; if (cls) e.className = cls; return e; };
 
-$("header nav").append(Object.assign(el("button", "TR"), { id: "lang", type: "button", onclick() { lang = lang === "tr" ? "en" : "tr"; store.set("arcpay-lang", lang); translate(); } }));
+const picker = el("select");
+picker.id = "lang"; picker.setAttribute("aria-label", "Language");
+for (const [code, name] of [["en","EN"],["tr","TR"],["es","ES"],["fr","FR"],["de","DE"],["ru","RU"],["zh","中文"]]) picker.append(new Option(name, code));
+picker.onchange = () => { lang = picker.value; store.set("arcpay-lang", lang); translate(); };
+$("header nav").append(picker);
 $("#app").insertAdjacentHTML("beforeend", '<section class="card full"><h2>My invoices</h2><ul id="invoices"></ul></section><section class="card full"><h2>History</h2><button id="hload" type="button">Load history</button><ul id="hlist"></ul></section>');
 $("#refresh").after(" ", Object.assign(el("button", "Disconnect"), { type: "button", onclick() { store.set("arcpay-off", true); show(null); say(""); } }));
 

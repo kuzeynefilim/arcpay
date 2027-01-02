@@ -13,7 +13,7 @@ Send, request and bridge USDC on **Arc Testnet** from your own wallet.
 - Bridge USDC from Base Sepolia or Ethereum Sepolia with Circle CCTP V2
 - My invoices list with due dates and CSV export
 - Transaction history
-- English and Turkish (main interface; some messages stay in English)
+- English and Turkish; main interface also in Spanish, French, German, Russian and Chinese
 - Night mode
 - [Checkout button](docs/checkout.md) for other websites ([demo](https://payonarc.vercel.app/checkout-demo.html))
 - Step-by-step CCTP transfer tracker

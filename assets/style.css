@@ -170,3 +170,4 @@ html{scroll-behavior:auto!important}
 .preview .go+p{font-size:.8rem;margin-top:10px;text-align:center}
 #hero .preview .picks button{width:auto;flex:1;margin:0}
 body.on .promo{display:none}
+select#lang{width:auto;margin:0;padding:4px 6px;border-radius:99px;background:var(--card);flex:none}
