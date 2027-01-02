@@ -64,11 +64,15 @@
   translate();
 })();
 
-// Background: ArcPay's own gold-rimmed coins, kept at the edges.
+// Background: ArcPay's own gold-rimmed coins as sharp vector art.
 (() => {
+  const ridges = Array.from({ length: 60 }, (_, i) => `<path d="M100 7v7" transform="rotate(${i * 6} 100 100)"/>`).join("");
+  const stops = (id, list) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">${list.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
+  const defs = `<svg width="0" height="0" style="position:absolute"><defs>${stops("gold", [[0, "#fff6c9"], [.3, "#ffcf3f"], [.55, "#e29a0c"], [.75, "#ffe47a"], [1, "#c57f05"]])}${stops("side", [[0, "#d99410"], [1, "#7a4a00"]])}${stops("blue", [[0, "#5ba2ff"], [.5, "#2468f2"], [1, "#12329e"]])}</defs></svg>`;
+  const coin = `<svg viewBox="0 0 216 216"><circle cx="112" cy="112" r="96" fill="url(#side)"/><circle cx="106" cy="106" r="96" fill="url(#side)"/><circle cx="100" cy="100" r="96" fill="url(#gold)"/><g stroke="#a86b00" stroke-width="2.5" opacity=".55">${ridges}</g><circle cx="100" cy="100" r="80" fill="#a86b00"/><circle cx="101.5" cy="101.5" r="76" fill="url(#blue)"/><circle cx="101.5" cy="101.5" r="64" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3"/><text x="101" y="130" text-anchor="middle" font-family="Sora,system-ui,sans-serif" font-weight="800" font-size="84" fill="#fff">$</text><path d="M38 78A68 68 0 0 1 108 32" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/></svg>`;
   const bg = document.createElement("div");
   bg.className = "coins";
   bg.setAttribute("aria-hidden", "true");
-  bg.innerHTML = "<i><b>USDC</b></i>".repeat(6);
+  bg.innerHTML = defs + `<i>${coin}</i>`.repeat(6);
   document.body.prepend(bg);
 })();
