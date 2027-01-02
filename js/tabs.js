@@ -9,7 +9,7 @@ Object.assign(TR, {
   "No account or password. Connect your wallet and start.":"Hesap veya şifre yok. Cüzdanını bağla ve başla.",
   "ArcPay never holds your money. Transfers go wallet to wallet.":"ArcPay paranı tutmaz. Transfer cüzdandan cüzdana gider.",
   "On Arc, both the payment and the network fee are in USDC.":"Arc'ta hem ödeme hem ağ ücreti USDC'dir.",
-  "1. Connect":"1. Bağlan","2. Fund":"2. Bakiye yükle","3. Pay":"3. Öde",
+  "1. Connect":"1. Bağlan","2. Fund":"2. Bakiye Yükle","3. Pay":"3. Öde",
   "Open ArcPay with MetaMask and approve Arc Testnet":"ArcPay'i MetaMask ile aç ve Arc Testnet'i onayla",
   "Get free test USDC from the":"Ücretsiz test USDC al:","Circle Faucet":"Circle Faucet",
   "Send to an address, or share a payment link to get paid":"Bir adrese gönder veya ödeme almak için link paylaş",

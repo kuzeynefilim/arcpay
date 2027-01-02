@@ -14,7 +14,7 @@ const TR = {
   "Copy address":"Adresi kopyala","Create payment link + QR":"Ödeme linki + QR oluştur",
   "Balance on Arc Testnet":"Arc Testnet bakiyesi","Payment request":"Ödeme isteği","Payment receipt":"Ödeme makbuzu",
   "Check payment status":"Ödeme durumunu kontrol et","Pay invoice":"Faturayı öde",
-  "My invoices":"Faturalarım","History":"İşlem geçmişi","Load history":"Geçmişi yükle","Disconnect":"Çıkış yap",
+  "My invoices":"Faturalarım","History":"İşlem Geçmişi","Load history":"Geçmişi yükle","Disconnect":"Çıkış yap",
   "No invoices yet.":"Henüz fatura yok.","Paid":"Ödendi","Waiting":"Bekliyor","Unknown":"Bilinmiyor","Open":"Aç","Sent":"Giden","Received":"Gelen",
   "No transfers found.":"Transfer bulunamadı.","Could not load history. Use View history.":"Geçmiş yüklenemedi. Explorer linkini kullan.","Loading…":"Yükleniyor…",
   "Request cancelled in wallet.":"İşlem cüzdanda iptal edildi.","Enter a valid recipient address.":"Geçerli bir alıcı adresi gir.",
