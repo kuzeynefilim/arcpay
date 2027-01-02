@@ -171,3 +171,32 @@ html{scroll-behavior:auto!important}
 #hero .preview .picks button{width:auto;flex:1;margin:0}
 body.on .promo{display:none}
 select#lang{width:auto;margin:0;padding:4px 6px;border-radius:99px;background:var(--card);flex:none}
+
+/* Language menu */
+select.sr-only{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0}
+header nav .lang-btn{flex:none;margin:0;padding:6px 12px;font-size:.82rem;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.lang-menu{position:fixed;z-index:30;display:grid;min-width:170px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px #0003;animation:fade .18s ease both}
+.lang-menu[hidden]{display:none}
+.lang-menu button{background:none;color:var(--ink);text-align:left;padding:10px 14px;border-radius:12px;font-size:.92rem}
+.lang-menu button:hover{background:var(--line)}
+.lang-menu button[aria-pressed="true"]{background:var(--blue);color:var(--bg)}
+
+/* Lively demo card */
+.preview{position:relative;overflow:hidden;isolation:isolate;border:0;color:#fff;background:linear-gradient(135deg,#2845d6,#6b3fe0 55%,#b23fb5)}
+.preview::before,.preview::after{content:"";position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#36d6ffaa,transparent 68%);top:-100px;right:-80px;animation:drift 7s ease-in-out infinite alternate}
+.preview::after{background:radial-gradient(circle,#ff7ab899,transparent 68%);top:auto;right:auto;bottom:-120px;left:-90px;animation-delay:-3.5s}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.25)}}
+.preview small{display:flex;align-items:center;gap:8px;color:#fff;font:700 1.25rem "Sora",sans-serif}
+.preview small::before{content:"";width:10px;height:10px;border-radius:50%;background:#4dffa0;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25;transform:scale(1.4)}}
+.preview p,.preview span{color:#fff}
+.preview span{border-color:#fff6}
+.preview strong{animation:fade .4s ease}
+.preview .picks button{color:#fff;border-color:#fff6;background:#ffffff1f}
+.preview .picks button[aria-pressed="true"]{background:#fff;border-color:#fff;color:#3b2bb8}
+.preview .go,:root[data-theme="dark"] .preview .go{background:#fff;color:#2b1f8f;box-shadow:0 10px 30px #0004;transition:transform .2s ease}
+.preview .go:hover{transform:translateY(-2px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.cta a{padding:12px 22px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}
+.cta a:first-child{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){.preview::before,.preview::after,.preview small::before{animation:none}}
