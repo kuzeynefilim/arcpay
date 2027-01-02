@@ -63,3 +63,12 @@
   }
   translate();
 })();
+
+// Soft floating background: plain shapes at the edges, no logos.
+(() => {
+  const bg = document.createElement("div");
+  bg.className = "aura";
+  bg.setAttribute("aria-hidden", "true");
+  bg.innerHTML = "<i></i><i></i><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b>";
+  document.body.prepend(bg);
+})();

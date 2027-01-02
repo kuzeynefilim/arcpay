@@ -222,3 +222,25 @@ header nav .lang-btn{flex:none;margin:0;padding:6px 12px;font-size:.82rem;white-
 /* USDC token logo beside the demo amount (file supplied by the owner, unmodified mark) */
 .preview strong{display:flex;align-items:center;gap:12px}
 .preview strong::after{content:"";width:40px;height:40px;flex:none;background:url(usdc.png) center/contain no-repeat}
+
+/* Soft floating background */
+.aura{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#a46bdc38 0%,#ffc4a82e 40%,#fde3b022 65%,#b9d4ff45 100%)}
+.aura i,.aura b{position:absolute;display:block;will-change:transform;animation:floaty 11s ease-in-out infinite alternate}
+.aura i{border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0%,var(--c) 45%,var(--c) 100%);opacity:.5;width:var(--s);height:var(--s)}
+.aura i:nth-of-type(1){--c:#b794f6;--s:90px;left:-30px;top:16%}
+.aura i:nth-of-type(2){--c:#ffb08a;--s:56px;right:3%;top:10%;animation-delay:-3s}
+.aura i:nth-of-type(3){--c:#9cc2ff;--s:120px;right:-50px;top:52%;animation-delay:-6s}
+.aura i:nth-of-type(4){--c:#ffd59a;--s:44px;left:4%;top:62%;animation-delay:-2s}
+.aura i:nth-of-type(5){--c:#c9a6ff;--s:70px;left:-20px;bottom:4%;animation-delay:-8s}
+.aura i:nth-of-type(6){--c:#ffa9c6;--s:38px;right:6%;bottom:12%;animation-delay:-5s}
+.aura b{width:22px;height:22px;background:#a879e8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation-name:twinkle-star;animation-duration:3.6s}
+.aura b:nth-of-type(1){left:6%;top:34%}
+.aura b:nth-of-type(2){right:5%;top:32%;background:#ff9f7a;animation-delay:-1.2s}
+.aura b:nth-of-type(3){left:48%;top:4%;width:14px;height:14px;animation-delay:-2.4s}
+.aura b:nth-of-type(4){right:9%;bottom:26%;animation-delay:-.6s}
+@keyframes floaty{to{transform:translate3d(14px,-36px,0)}}
+@keyframes twinkle-star{from{opacity:.15;transform:scale(.6)}to{opacity:.85;transform:scale(1.1)}}
+:root[data-theme="dark"] .aura{background:linear-gradient(160deg,#6a3bb033 0%,#8a4a5a1f 45%,#1f3a7a33 100%)}
+:root[data-theme="dark"] .aura i{opacity:.16}
+@media(max-width:600px){.aura i{opacity:.35;width:calc(var(--s)*.7);height:calc(var(--s)*.7)}.aura i:nth-of-type(n+5),.aura b:nth-of-type(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){.aura i,.aura b{animation:none}}
